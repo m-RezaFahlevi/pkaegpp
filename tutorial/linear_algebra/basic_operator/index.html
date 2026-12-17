@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Basic Operators – Pkaeg++</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../tutorial/linear_algebra/norm/index.html" rel="next">
+<link href="../../../tutorial/linear_algebra/read_write/index.html" rel="prev">
+<link href="../../../logo/pkaegpp_icon.png" rel="icon" type="image/png">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b758ccaa5987ceb1b75504551e579abf.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-b11836be901b344fa83b7b099b0f784d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-b04a078da49615f23c0f603952f086a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-b11836be901b344fa83b7b099b0f784d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../logo/pkaegpp_logo.png" alt="Pkaegpp logo" class="navbar-logo light-content">
+    <img src="../../../logo/pkaegpp_logo.png" alt="Pkaegpp logo" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Pkaeg++</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> <i class="bi bi-house" role="img">
+</i> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../installation/index.html"> <i class="bi bi-tools" role="img">
+</i> 
+<span class="menu-text">Installation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../../tutorial/index.html" aria-current="page"> <i class="bi bi-journal-code" role="img">
+</i> 
+<span class="menu-text">Tutorial</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://sociabuzz.com/m_rezafahlevi/shop"> <i class="bi bi-cart3" role="img">
+</i> 
+<span class="menu-text">15$ Purchase Pkaeg++</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../tutorial/linear_algebra/index.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="../../../tutorial/linear_algebra/basic_operator/index.html">Operations On Matrix</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header sidebar-header-stacked">
+      <a href="#" class="sidebar-logo-link">
+      <img src="../../../logo/pkaegpp_logo_text.svg" alt="Pkaegpp logo sidebar" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../../logo/pkaegpp_logo_text.svg" alt="Pkaegpp logo sidebar" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tutorial</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorial/basic_things/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Basic Things</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/basic_things/hello/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hello Pkaeg++</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/basic_things/for_loop/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">for loop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/basic_things/vector/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vector</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/basic_things/range_based_iteration/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Range Based Loop</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorial/sequence/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sequence</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/sequence/Seq/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Arithmetic Sequence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/sequence/Geq/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Geometric Sequence</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorial/random_variable/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Random Variables</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/random_variable/Runint/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Discrete Uniform Random Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/random_variable/Runif/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Continuous Uniform Random Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/random_variable/Rnorm/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Normal (Gaussian) Random Variable</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorial/vector/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vectors</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/vector/constructor/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Constructor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/vector/rw/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Read/Write A Vector’s Components</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/vector/push_back/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Add And/Or Remove Vector’s Components</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/vector/Basic_Operations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Basic Operations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/vector/Norm_Vector_Space/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Numerical Normed Vector Space</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/vector/Metric_Vector_Space/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Metric Space Of Vector Space</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/vector/inpro/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Numerical Inner Products, Orthogonality, and Projections</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/cavec/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cast A Vectors</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorial/calculus/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Calculus</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/calculus/derivative/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Derivative</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/calculus/integral/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Integral</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorial/Dataframe/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dataframe</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/Dataframe/construction/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Construct A Dataframe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/Dataframe/access/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Access Elements Of Dataframe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/Dataframe/insert/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Insert A New Elements Into The Dataframe</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorial/io_csv/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">I/O CSV File</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/io_csv/icsv/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Input CSV File</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/io_csv/ocsv/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Output CSV File</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorial/floating_point_types/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Floating Point Types</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/floating_point_types/abserr/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Absolute Error</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/floating_point_types/absrell/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relative Error</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/floating_point_types/iseq/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Numerically Equal</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorial/linear_algebra/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/construction/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Construction Of A Matrix</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/read_write/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Read And/Or Write The Matrix’s Components</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/basic_operator/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Operations On Matrix</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/norm/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Norm Operators</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/distance/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Distance Operator</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/inpro/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inner Product</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/matul/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matrix Multiplication</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/det_and_inv/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Determinant And Inverse Of A Square Matrix</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorial/linear_algebra/mat_fact/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matrix Factorization</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/mat_fact/lufact/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The LU-Factorization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/mat_fact/chofact/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Cholensky Factorization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/mat_fact/qrfact/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The QR-Factorization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/mat_fact/qrgrasch/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The QR-Factorization Via The Gramm-Schmidt Orthogonalization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/mat_fact/houser/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The QR-Factorization Via The Householder Transformation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorial/linear_algebra/solve/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Solve A System Of Linear Equation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/solve/determined/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Determined</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/solve/non_determined/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Non-Determined</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/eigen/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Eigenvalues and Eigenvectors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/linear_algebra/sivad/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Singular Values Decompositions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorial/the_references/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#a-glimpse-of-mathematics-of-matrix-vector-space" id="toc-a-glimpse-of-mathematics-of-matrix-vector-space" class="nav-link active" data-scroll-target="#a-glimpse-of-mathematics-of-matrix-vector-space">A Glimpse Of Mathematics Of Matrix-Vector Space</a></li>
+  <li><a href="#the-pointwise-operations" id="toc-the-pointwise-operations" class="nav-link" data-scroll-target="#the-pointwise-operations">The Pointwise Operations</a></li>
+  <li><a href="#the-pointwise-powered-by-operator" id="toc-the-pointwise-powered-by-operator" class="nav-link" data-scroll-target="#the-pointwise-powered-by-operator">The Pointwise Powered By Operator</a></li>
+  <li><a href="#swap-any-2-rows-of-the-matrix" id="toc-swap-any-2-rows-of-the-matrix" class="nav-link" data-scroll-target="#swap-any-2-rows-of-the-matrix">Swap Any 2-Rows Of The Matrix</a></li>
+  <li><a href="#swap-any-2-columns-of-the-matrix" id="toc-swap-any-2-columns-of-the-matrix" class="nav-link" data-scroll-target="#swap-any-2-columns-of-the-matrix">Swap Any 2-Columns Of The Matrix</a></li>
+  <li><a href="#transpose-of-a-matrix" id="toc-transpose-of-a-matrix" class="nav-link" data-scroll-target="#transpose-of-a-matrix">Transpose Of A Matrix</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../tutorial/linear_algebra/index.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="../../../tutorial/linear_algebra/basic_operator/index.html">Operations On Matrix</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Basic Operators</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="a-glimpse-of-mathematics-of-matrix-vector-space" class="level2">
+<h2 class="anchored" data-anchor-id="a-glimpse-of-mathematics-of-matrix-vector-space">A Glimpse Of Mathematics Of Matrix-Vector Space</h2>
+<p>Let <span class="math inline">\(\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\)</span> be a set of <span class="math inline">\(m\times n\)</span>-matrices, and the pointwise-addition is defined as the following function,</p>
+<p><span class="math display">\[
+\begin{align}
++\colon &amp; \,\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\times\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\to\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\\
+\textrm{s.t.,} &amp; \,\textrm{let }A,B\in\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\\
+    &amp; \,\textrm{where }A=\left(a_{ij}\right)\textrm{ and }B=\left(b_{ij}\right)\\
+    &amp; \,\textrm{then }\left(A,B\right)\mapsto A+B\coloneqq\left(a_{ij}+b_{ij}\right)
+\end{align}
+\]</span></p>
+<p>and the s-multiplication is defined as the following function,</p>
+<p><span class="math display">\[
+\begin{align}
+\cdot\colon &amp; \,\mathbb{R}\times\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\to\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\\
+\textrm{s.t.,} &amp; \,\textrm{let }\lambda\in\mathbb{R}\textrm{ and }A\in\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\\
+    &amp; \,\textrm{where }A=\left(a_{ij}\right)\\
+    &amp; \,\textrm{then }\left(\lambda,A\right)\mapsto\lambda\cdot A\coloneqq\left(\lambda a_{ij}\right)
+\end{align}
+\]</span></p>
+<p>then the following triplet <span class="math inline">\(\left(\mathscr{M}_{m\times n}\left(\mathbb{R}\right),+,\cdot\right)\)</span> form matrix-vector space due to it satisfies the following <span class="math inline">\(8-\)</span>axioms of vector space. Let <span class="math inline">\(A,B,C\in\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\)</span> and <span class="math inline">\(\lambda,\mu\in\mathbb{R}\)</span>, then</p>
+<ol type="i">
+<li>The commutative law <br> <span class="math inline">\(\forall A\colon\forall B\colon\,A+B=B+A\)</span> <br></li>
+<li>The associative law <br> <span class="math inline">\(\forall A\colon\forall B\colon \forall C\colon\, (A+B)+C=A+(B+C)\)</span> <br></li>
+<li>The existance of the neutral element w.r.t. <span class="math inline">\(+\)</span>-operator <br> <span class="math inline">\(\exists O\in\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\colon\forall A\colon\, A+O=A\)</span> <br></li>
+<li>The existance of the inverse element w.r.t. <span class="math inline">\(+\)</span>-operator <br> <span class="math inline">\(\forall A\colon\exists A^{\prime}\in\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\colon\, A+A^{\prime}=O\)</span> <br></li>
+<li>The associative law <br> <span class="math inline">\(\forall\lambda\colon\forall\mu\colon\forall A\colon\,\left(\lambda\mu\right)\cdot A=\lambda\cdot\left(\mu\cdot A\right)\)</span> <br></li>
+<li>The distributive law <br> <span class="math inline">\(\forall\lambda\colon\forall\mu\colon\forall A\colon\,\left(\lambda + \mu\right)\cdot A=\lambda\cdot A + \mu\cdot A\)</span> <br></li>
+<li>The distributive law <br> <span class="math inline">\(\forall\lambda\colon\forall A\colon\forall B\colon\,\lambda\cdot\left(A+B\right)=\lambda\cdot A + \lambda\cdot B\)</span> <br></li>
+<li>the existance of the neutral element w.r.t. <span class="math inline">\(\cdot\)</span> operator <br> <span class="math inline">\(\exists\iota\in\mathbb{R}\colon\forall A\colon\,\iota\cdot A=A\)</span></li>
+</ol>
+</section>
+<section id="the-pointwise-operations" class="level2">
+<h2 class="anchored" data-anchor-id="the-pointwise-operations">The Pointwise Operations</h2>
+<p>Here is an example of the computation of the pointwise-addition (matrix-addition), pointwise-substraction (matrix-substraction), and the s-multiplication (the multiplication of a matrix by a scalar).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1"></a><span class="pp">#include </span><span class="im">&lt;paket/Matrix.hpp&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2"></a><span class="pp">#include </span><span class="im">&lt;paket/println.hpp&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3"></a><span class="kw">using</span> <span class="kw">namespace</span> anm<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4"></a></span>
+<span id="cb1-5"><a href="#cb1-5"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-6"><a href="#cb1-6"></a>    <span class="at">const</span> <span class="dt">double</span> sc <span class="op">=</span> <span class="fl">3.141</span><span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7"></a>    <span class="at">const</span> Matrix Amat <span class="op">{{</span></span>
+<span id="cb1-8"><a href="#cb1-8"></a>        <span class="fl">3.141</span><span class="op">,</span> <span class="fl">5.592</span><span class="op">,</span> <span class="fl">6.654</span><span class="op">,</span> <span class="fl">2.672</span><span class="op">,</span></span>
+<span id="cb1-9"><a href="#cb1-9"></a>        <span class="fl">1.314</span><span class="op">,</span> <span class="fl">2.559</span><span class="op">,</span> <span class="fl">4.665</span><span class="op">,</span> <span class="fl">2.267</span><span class="op">,</span></span>
+<span id="cb1-10"><a href="#cb1-10"></a>        <span class="fl">4.131</span><span class="op">,</span> <span class="fl">9.255</span><span class="op">,</span> <span class="fl">5.466</span><span class="op">,</span> <span class="fl">7.226</span><span class="op">,</span></span>
+<span id="cb1-11"><a href="#cb1-11"></a>        <span class="fl">1.413</span><span class="op">,</span> <span class="fl">5.925</span><span class="op">,</span> <span class="fl">6.546</span><span class="op">,</span> <span class="fl">6.722</span></span>
+<span id="cb1-12"><a href="#cb1-12"></a>    <span class="op">},</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span></span>
+<span id="cb1-13"><a href="#cb1-13"></a>    <span class="at">const</span> Matrix Bmat <span class="op">{{</span></span>
+<span id="cb1-14"><a href="#cb1-14"></a>        <span class="fl">3.141</span><span class="op">,</span> <span class="fl">2.559</span><span class="op">,</span> <span class="fl">5.466</span><span class="op">,</span> <span class="fl">6.722</span><span class="op">,</span></span>
+<span id="cb1-15"><a href="#cb1-15"></a>        <span class="fl">1.314</span><span class="op">,</span> <span class="fl">9.255</span><span class="op">,</span> <span class="fl">6.546</span><span class="op">,</span> <span class="fl">2.672</span><span class="op">,</span></span>
+<span id="cb1-16"><a href="#cb1-16"></a>        <span class="fl">4.131</span><span class="op">,</span> <span class="fl">5.925</span><span class="op">,</span> <span class="fl">6.654</span><span class="op">,</span> <span class="fl">2.267</span><span class="op">,</span></span>
+<span id="cb1-17"><a href="#cb1-17"></a>        <span class="fl">1.413</span><span class="op">,</span> <span class="fl">5.592</span><span class="op">,</span> <span class="fl">4.665</span><span class="op">,</span> <span class="fl">7.226</span></span>
+<span id="cb1-18"><a href="#cb1-18"></a>    <span class="op">},</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span></span>
+<span id="cb1-19"><a href="#cb1-19"></a>    <span class="at">const</span> <span class="kw">auto</span> AB_add <span class="op">=</span> Amat <span class="op">+</span> Bmat<span class="op">;</span></span>
+<span id="cb1-20"><a href="#cb1-20"></a>    <span class="at">const</span> <span class="kw">auto</span> AB_dif <span class="op">=</span> Amat <span class="op">-</span> Bmat<span class="op">;</span></span>
+<span id="cb1-21"><a href="#cb1-21"></a>    <span class="at">const</span> <span class="kw">auto</span> scA <span class="op">=</span> sc <span class="op">*</span> Amat<span class="op">;</span></span>
+<span id="cb1-22"><a href="#cb1-22"></a>    <span class="at">const</span> <span class="kw">auto</span> scB <span class="op">=</span> Bmat <span class="op">*</span> sc<span class="op">;</span></span>
+<span id="cb1-23"><a href="#cb1-23"></a>    println<span class="op">(</span><span class="st">"The matrix A"</span><span class="op">,</span> Amat<span class="op">,</span> <span class="st">"The matrix B"</span><span class="op">,</span> Bmat<span class="op">);</span></span>
+<span id="cb1-24"><a href="#cb1-24"></a>    println<span class="op">(</span><span class="st">"The scalar sc = "</span><span class="op">,</span> sc<span class="op">);</span></span>
+<span id="cb1-25"><a href="#cb1-25"></a>    println<span class="op">(</span><span class="st">"A + B"</span><span class="op">,</span> AB_add<span class="op">,</span> <span class="st">"A - B"</span><span class="op">,</span> AB_dif<span class="op">);</span></span>
+<span id="cb1-26"><a href="#cb1-26"></a>    println<span class="op">(</span>sc<span class="op">,</span> <span class="st">"*A"</span><span class="op">,</span> scA<span class="op">,</span> <span class="st">"B*"</span><span class="op">,</span> sc<span class="op">,</span> scB<span class="op">);</span></span>
+<span id="cb1-27"><a href="#cb1-27"></a></span>
+<span id="cb1-28"><a href="#cb1-28"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-29"><a href="#cb1-29"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Output</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Valgrind Output</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<pre><code>The matrix A
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.141 5.592 6.654 2.672 │
+2 │ 1.314 2.559 4.665 2.267 │
+3 │ 4.131 9.255 5.466 7.226 │
+4 │ 1.413 5.925 6.546 6.722 │
+  └                         ┘
+The matrix B
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.141 2.559 5.466 6.722 │
+2 │ 1.314 9.255 6.546 2.672 │
+3 │ 4.131 5.925 6.654 2.267 │
+4 │ 1.413 5.592 4.665 7.226 │
+  └                         ┘
+
+The scalar sc = 3.141
+A + B
+         1      2      3      4 
+  ┌                             ┐
+1 │  6.282  8.151  12.12  9.394 │
+2 │  2.628 11.814 11.211  4.939 │
+3 │  8.262  15.18  12.12  9.493 │
+4 │  2.826 11.517 11.211 13.948 │
+  └                             ┘
+A - B
+         1      2      3      4 
+  ┌                             ┐
+1 │      0  3.033  1.188  -4.05 │
+2 │      0 -6.696 -1.881 -0.405 │
+3 │      0   3.33 -1.188  4.959 │
+4 │      0  0.333  1.881 -0.504 │
+  └                             ┘
+
+3.141*A
+          1       2       3       4 
+  ┌                                 ┐
+1 │ 9.86588 17.5645 20.9002 8.39275 │
+2 │ 4.12727 8.03782 14.6528 7.12065 │
+3 │ 12.9755   29.07 17.1687 22.6969 │
+4 │ 4.43823 18.6104  20.561 21.1138 │
+  └                                 ┘
+B*3.141
+          1       2       3       4 
+  ┌                                 ┐
+1 │ 9.86588 8.03782 17.1687 21.1138 │
+2 │ 4.12727   29.07  20.561 8.39275 │
+3 │ 12.9755 18.6104 20.9002 7.12065 │
+4 │ 4.43823 17.5645 14.6528 22.6969 │
+  └                                 ┘
+
+</code></pre>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<pre><code>==7601== Memcheck, a memory error detector
+==7601== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7601== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==7601== Command: ./build/tutorial/linear_algebra/basic_operator/src_code/prog1/_prog1_matbasop
+==7601== 
+The matrix A
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.141 5.592 6.654 2.672 │
+2 │ 1.314 2.559 4.665 2.267 │
+3 │ 4.131 9.255 5.466 7.226 │
+4 │ 1.413 5.925 6.546 6.722 │
+  └                         ┘
+The matrix B
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.141 2.559 5.466 6.722 │
+2 │ 1.314 9.255 6.546 2.672 │
+3 │ 4.131 5.925 6.654 2.267 │
+4 │ 1.413 5.592 4.665 7.226 │
+  └                         ┘
+
+The scalar sc = 3.141
+A + B
+         1      2      3      4 
+  ┌                             ┐
+1 │  6.282  8.151  12.12  9.394 │
+2 │  2.628 11.814 11.211  4.939 │
+3 │  8.262  15.18  12.12  9.493 │
+4 │  2.826 11.517 11.211 13.948 │
+  └                             ┘
+A - B
+         1      2      3      4 
+  ┌                             ┐
+1 │      0  3.033  1.188  -4.05 │
+2 │      0 -6.696 -1.881 -0.405 │
+3 │      0   3.33 -1.188  4.959 │
+4 │      0  0.333  1.881 -0.504 │
+  └                             ┘
+
+3.141*A
+          1       2       3       4 
+  ┌                                 ┐
+1 │ 9.86588 17.5645 20.9002 8.39275 │
+2 │ 4.12727 8.03782 14.6528 7.12065 │
+3 │ 12.9755   29.07 17.1687 22.6969 │
+4 │ 4.43823 18.6104  20.561 21.1138 │
+  └                                 ┘
+B*3.141
+          1       2       3       4 
+  ┌                                 ┐
+1 │ 9.86588 8.03782 17.1687 21.1138 │
+2 │ 4.12727   29.07  20.561 8.39275 │
+3 │ 12.9755 18.6104 20.9002 7.12065 │
+4 │ 4.43823 17.5645 14.6528 22.6969 │
+  └                                 ┘
+
+==7601== 
+==7601== HEAP SUMMARY:
+==7601==     in use at exit: 0 bytes in 0 blocks
+==7601==   total heap usage: 44 allocs, 44 frees, 80,128 bytes allocated
+==7601== 
+==7601== All heap blocks were freed -- no leaks are possible
+==7601== 
+==7601== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+
+</code></pre>
+</div>
+</div>
+</div>
+<p>In this program, suppose that we are given <span class="math inline">\(\lambda\in\mathbb{R}\)</span> s.t., <span class="math inline">\(\lambda=3.141\)</span> and <span class="math inline">\(A,B\in\mathscr{M}_{4}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+A_{4\times 4}=\left(\begin{array}{cccc}
+3.141 &amp; 5.592 &amp; 6.654 &amp; 2.672 \\
+1.314 &amp; 2.559 &amp; 4.665 &amp; 2.267 \\
+4.131 &amp; 9.255 &amp; 5.466 &amp; 7.226 \\
+1.413 &amp; 5.925 &amp; 6.546 &amp; 6.722
+\end{array}\right)_{4\times 4}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+B_{4\times 4}=\left(\begin{array}{cccc}
+3.141 &amp; 2.559 &amp; 5.466 &amp; 6.722\\
+1.314 &amp; 9.255 &amp; 6.546 &amp; 2.672\\
+4.131 &amp; 5.925 &amp; 6.654 &amp; 2.267\\
+1.413 &amp; 5.592 &amp; 4.665 &amp; 7.226
+\end{array}\right)_{4\times 4}
+\]</span></p>
+<p>And we want to demonstrate the matrix-addition, matrix-substraction, and the multiplication of matrix by scalar. In other words, we want to compute <span class="math inline">\(A+B\)</span>, <span class="math inline">\(A-B\)</span>, and <span class="math inline">\(\lambda A\)</span>, and <span class="math inline">\(B\lambda\)</span></p>
+<p>To achive this, first, we initialize a <code>const</code> <code>double</code> by the name <code>sc</code> as follows</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> sc <span class="op">=</span> <span class="fl">3.141</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After that, we initialize a <code>const</code> instances of <code>anm::Matrix</code> of <code>double</code> by the name <code>Amat</code> to represent the matrix <span class="math inline">\(A\in\mathscr{M}_{4}\left(\mathbb{R}\right)\)</span> and by the name <code>Bmat</code> to represent the matrix <span class="math inline">\(B\in\mathscr{M}_{4}\left(\mathbb{R}\right)\)</span> as follows</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> Matrix Amat <span class="op">{{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="fl">3.141</span><span class="op">,</span> <span class="fl">5.592</span><span class="op">,</span> <span class="fl">6.654</span><span class="op">,</span> <span class="fl">2.672</span><span class="op">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.314</span><span class="op">,</span> <span class="fl">2.559</span><span class="op">,</span> <span class="fl">4.665</span><span class="op">,</span> <span class="fl">2.267</span><span class="op">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="fl">4.131</span><span class="op">,</span> <span class="fl">9.255</span><span class="op">,</span> <span class="fl">5.466</span><span class="op">,</span> <span class="fl">7.226</span><span class="op">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.413</span><span class="op">,</span> <span class="fl">5.925</span><span class="op">,</span> <span class="fl">6.546</span><span class="op">,</span> <span class="fl">6.722</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="op">},</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> Matrix Bmat <span class="op">{{</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="fl">3.141</span><span class="op">,</span> <span class="fl">2.559</span><span class="op">,</span> <span class="fl">5.466</span><span class="op">,</span> <span class="fl">6.722</span><span class="op">,</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.314</span><span class="op">,</span> <span class="fl">9.255</span><span class="op">,</span> <span class="fl">6.546</span><span class="op">,</span> <span class="fl">2.672</span><span class="op">,</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="fl">4.131</span><span class="op">,</span> <span class="fl">5.925</span><span class="op">,</span> <span class="fl">6.654</span><span class="op">,</span> <span class="fl">2.267</span><span class="op">,</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.413</span><span class="op">,</span> <span class="fl">5.592</span><span class="op">,</span> <span class="fl">4.665</span><span class="op">,</span> <span class="fl">7.226</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="op">},</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Next, the matrix addition, the matrix-substraction, and the multiplication of a matrix by a scalar, can be done simply as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="kw">auto</span> AB_add <span class="op">=</span> Amat <span class="op">+</span> Bmat<span class="op">;</span> <span class="co">// matrix-addition</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="kw">auto</span> AB_dif <span class="op">=</span> Amat <span class="op">-</span> Bmat<span class="op">;</span> <span class="co">// matrix-substraction</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="kw">auto</span> scA <span class="op">=</span> sc <span class="op">*</span> Amat<span class="op">;</span> <span class="co">// multiplication of a matrix by a scalar</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="kw">auto</span> scB <span class="op">=</span> Bmat <span class="op">*</span> sc<span class="op">;</span> <span class="co">// multiplication of a matrix by a scalar is commutative</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here, the matrix addition and the matrix substraction are only can be done when both matrices have the same number of rows and columns. Otherwise, a run-time error will occurs and the program is terminated. Moreover, it’s recommended that both matrices store a values of the same data type. If both matrices store a values of different data type, then their matrix addition will return an instance of <code>anm::Matrix</code> which store a values of the common data type of the data type of these 2 matrices. For example, if <code>Amat</code> is an instance of <code>anm::Matrix&lt;T&gt;</code> and <code>Bmat</code> is an instance of <code>anm::Matrix&lt;R&gt;</code>, where both <code>T</code> and <code>R</code> are a types, then it’s recommened to compute <code>Amat + Bmat</code> where <code>T == R</code>, and <code>Amat + Bmat</code> will return an instance of <code>anm::Matrix&lt;T&gt;</code>. If we have that <code>T != R</code>, then <code>Amat + Bmat</code> will return an instance of <code>anm::Matrix&lt;Common_Tp&gt;</code>, where <code>Common_Tp</code> is the common type of <code>T</code> and <code>R</code>. The same thing applies to the matrix-substraction.</p>
+<p>With regards to what we mean by the common type of <code>T</code> and <code>R</code>, suppose that <code>T=double</code> and <code>R=int</code>, then the common type of <code>T</code> and <code>R</code> is <code>Common_Tp=T</code>, or <code>Common_Tp=double</code>. This is because we could represent any value of <code>int</code> by using a value of <code>double</code>, but not the other way around. Example, the literal <code>1</code> is a value of <code>int</code>, and this value can be represented by a literal of <code>double</code>, that is <code>1.0</code>. But that’s not the case for a value of <code>double</code>, there is a value of <code>double</code> that cannot be represented by a value of <code>int</code>. Example, the following literal, <code>3.141592</code>, is a value of <code>double</code>, this value cannot be represented by any value of <code>int</code> type. Therefore, if <code>T=double</code> and <code>R=int</code>, then the common type of <code>T</code> and <code>R</code> is <code>Common_Tp=T</code>, or <code>Common_Tp=double</code>. Another example is, if <code>T=float</code> and <code>R=double</code>, then the common type of <code>T</code> and <code>R</code> is <code>Common_Tp=R</code> or <code>Common_Tp=double</code>. Because we could represent any value of <code>float</code> by using a value of <code>double</code> data type, but not the other way around.</p>
+<p>For the multiplication of a matrix by a scalar, it’s recommended that such a scalar is a value of the same data type as the data type of the matrix’s components that’s being multiplied by this scalar. So that the multiplication of a matrix by a scalar will return an instance of <code>anm::Matrix</code>. Otherwise, it will return an instance of <code>anm::Matrix&lt;Common_Tp&gt;</code>, where <code>Common_Tp</code> is the common data type of the data type of the scalar and the matrix’s components.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Suggestion
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>It’s recommended to compute 2 things of the same data type.</p>
+</div>
+</div>
+<p>Finally, we print all of the results by using the <code>anm::println</code> function as follows.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span><span class="st">"The matrix A"</span><span class="op">,</span> Amat<span class="op">,</span> <span class="st">"The matrix B"</span><span class="op">,</span> Bmat<span class="op">);</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span><span class="st">"The scalar sc = "</span><span class="op">,</span> sc<span class="op">);</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span><span class="st">"A + B"</span><span class="op">,</span> AB_add<span class="op">,</span> <span class="st">"A - B"</span><span class="op">,</span> AB_dif<span class="op">);</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>sc<span class="op">,</span> <span class="st">"*A"</span><span class="op">,</span> scA<span class="op">,</span> <span class="st">"B*"</span><span class="op">,</span> sc<span class="op">,</span> scB<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="the-pointwise-powered-by-operator" class="level2">
+<h2 class="anchored" data-anchor-id="the-pointwise-powered-by-operator">The Pointwise Powered By Operator</h2>
+<p>What we mean by pointwise powered by operator is that each component of a matrix is raised to the power of a scalar. Or to be precisely, it is a function that is defined as follows.</p>
+<p><span class="math display">\[
+\begin{align}
+\textrm{pow}\left(\cdot,\cdot\right)\colon &amp; \,\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\times\mathbb{R}\to\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\\
+\textrm{s.t.,} &amp; \,\textrm{let }A\in\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\textrm{ and }\lambda\in\mathbb{R}\\
+    &amp; \,\textrm{where }A=\left(a_{ij}\right)\\
+    &amp; \,\textrm{then }\left(A,\lambda\right)\mapsto\textrm{pow}\left(A,\lambda\right)\coloneqq\left(a_{ij}^{\lambda}\right)
+\end{align}
+\]</span></p>
+<p>Here is an example</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1"></a><span class="pp">#include </span><span class="im">&lt;paket/Matrix.hpp&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2"></a><span class="pp">#include </span><span class="im">&lt;paket/println.hpp&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3"></a><span class="kw">using</span> <span class="kw">namespace</span> anm<span class="op">;</span></span>
+<span id="cb8-4"><a href="#cb8-4"></a></span>
+<span id="cb8-5"><a href="#cb8-5"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-6"><a href="#cb8-6"></a>    <span class="at">const</span> Matrix Amat <span class="op">{{</span></span>
+<span id="cb8-7"><a href="#cb8-7"></a>        <span class="fl">1.012</span><span class="op">,</span> <span class="fl">6.712</span><span class="op">,</span> <span class="fl">5.921</span><span class="op">,</span></span>
+<span id="cb8-8"><a href="#cb8-8"></a>        <span class="fl">2.101</span><span class="op">,</span> <span class="fl">2.671</span><span class="op">,</span> <span class="fl">1.592</span></span>
+<span id="cb8-9"><a href="#cb8-9"></a>    <span class="op">},</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">};</span></span>
+<span id="cb8-10"><a href="#cb8-10"></a>    <span class="at">const</span> <span class="dt">double</span> sc <span class="op">=</span> <span class="fl">3.141</span><span class="op">;</span></span>
+<span id="cb8-11"><a href="#cb8-11"></a>    <span class="at">const</span> <span class="kw">auto</span> Amat_pow <span class="op">=</span> pow<span class="op">(</span>Amat<span class="op">,</span> sc<span class="op">);</span></span>
+<span id="cb8-12"><a href="#cb8-12"></a>    println<span class="op">(</span><span class="st">"The A matrix is"</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb8-13"><a href="#cb8-13"></a>    println<span class="op">(</span><span class="st">"Each components is raised to the power "</span><span class="op">,</span> sc<span class="op">,</span> Amat_pow<span class="op">);</span></span>
+<span id="cb8-14"><a href="#cb8-14"></a></span>
+<span id="cb8-15"><a href="#cb8-15"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-16"><a href="#cb8-16"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Output</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Valgrind Output</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<pre><code>The A matrix is
+        1     2     3 
+  ┌                   ┐
+1 │ 1.012 6.712 5.921 │
+2 │ 2.101 2.671 1.592 │
+  └                   ┘
+
+Each components is raised to the power 3.141
+          1       2       3 
+  ┌                         ┐
+1 │ 1.03818 395.496 266.743 │
+2 │ 10.2977 21.8868 4.30827 │
+  └                         ┘
+
+</code></pre>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<pre><code>==7617== Memcheck, a memory error detector
+==7617== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7617== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==7617== Command: ./build/tutorial/linear_algebra/basic_operator/src_code/prog2/_prog2_matbasop
+==7617== 
+The A matrix is
+        1     2     3 
+  ┌                   ┐
+1 │ 1.012 6.712 5.921 │
+2 │ 2.101 2.671 1.592 │
+  └                   ┘
+
+Each components is raised to the power 3.141
+          1       2       3 
+  ┌                         ┐
+1 │ 1.03818 395.496 266.743 │
+2 │ 10.2977 21.8868 4.30827 │
+  └                         ┘
+
+==7617== 
+==7617== HEAP SUMMARY:
+==7617==     in use at exit: 0 bytes in 0 blocks
+==7617==   total heap usage: 14 allocs, 14 frees, 75,328 bytes allocated
+==7617== 
+==7617== All heap blocks were freed -- no leaks are possible
+==7617== 
+==7617== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+</code></pre>
+</div>
+</div>
+</div>
+<p>In the main function of this program, suppose that we are given the following matrix <span class="math inline">\(A\in\mathscr{M}_{2\times 3}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+A_{2\times 3}=\left(\begin{array}{ccc}
+1.012 &amp; 6.712 &amp; 5.921\\
+2.101 &amp; 2.671 &amp; 1.592
+\end{array}\right)_{2\times 3}
+\]</span></p>
+<p>And we want to raised each components of <span class="math inline">\(A\)</span> matrix by the scalar <span class="math inline">\(\lambda\in\mathbb{R}\)</span> s.t., <span class="math inline">\(\lambda=3.141\)</span> so that</p>
+<p><span class="math display">\[
+\begin{align}
+\textrm{pow}\left(A,\lambda=3.141\right) &amp;= \left(\begin{array}{ccc}
+1.012^{3.141} &amp; 6.712^{3.141} &amp; 5.921^{3.141}\\
+2.101^{3.141} &amp; 2.671^{3.141} &amp; 1.592^{3.141}
+\end{array}\right)_{2\times 3}\\
+&amp;= \left(\begin{array}{ccc}
+1.03818 &amp; 395.496 &amp; 266.743\\
+10.2977 &amp; 21.8868 &amp; 4.30827
+\end{array}\right)_{2\times 3}
+\end{align}
+\]</span></p>
+<p>To do this, first, we initialize a const instance of <code>anm::Matrix</code> by the name <code>Amat</code> to represet the matrix <span class="math inline">\(A\in\mathscr{M}_{2\times 3}\left(\mathbb{R}\right)\)</span> as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> Matrix Amat <span class="op">{{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.012</span><span class="op">,</span> <span class="fl">6.712</span><span class="op">,</span> <span class="fl">5.921</span><span class="op">,</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="fl">2.101</span><span class="op">,</span> <span class="fl">2.671</span><span class="op">,</span> <span class="fl">1.592</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="op">},</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>and then we defined a <code>const</code> <code>double</code> by the name <code>sc</code> to represent the scalar <span class="math inline">\(\lambda=3.141\)</span> as follows</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">double</span> sc <span class="op">=</span> <span class="fl">3.141</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After that, we raised each component of <code>Amat</code> by <code>sc</code> by using the <code>anm::pow</code> function and then stores its result into variable by the name <code>Amat_pow</code> as follow,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="kw">auto</span> Amat_pow <span class="op">=</span> pow<span class="op">(</span>Amat<span class="op">,</span> sc<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here, the <code>anm::pow</code> function takes 2 parameters. First, <code>Amat</code> is an instance of <code>anm::Matrix</code> that we want to its components to be raised by the scalar <code>sc</code>. The second parameter is <code>sc</code> which is a value of any data type to represent a real number. The <code>anm::pow(Amat, sc)</code> returns an instance of <code>anm::Matrix&lt;Floating_Point_Tp&gt;</code> where <code>Floating_Point_Tp</code> is a data type to represent a floating points.</p>
+<p>Finally, we print <code>Amat</code> and <code>Amat_pow</code> by using the <code>anm::println</code> function.</p>
+</section>
+<section id="swap-any-2-rows-of-the-matrix" class="level2">
+<h2 class="anchored" data-anchor-id="swap-any-2-rows-of-the-matrix">Swap Any 2-Rows Of The Matrix</h2>
+<p>Here is an example</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb14-1"><a href="#cb14-1"></a><span class="pp">#include </span><span class="im">&lt;paket/Matrix.hpp&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2"></a><span class="pp">#include </span><span class="im">&lt;paket/println.hpp&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3"></a><span class="kw">using</span> <span class="kw">namespace</span> anm<span class="op">;</span></span>
+<span id="cb14-4"><a href="#cb14-4"></a></span>
+<span id="cb14-5"><a href="#cb14-5"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb14-6"><a href="#cb14-6"></a>    Matrix Amat <span class="op">{{</span></span>
+<span id="cb14-7"><a href="#cb14-7"></a>        <span class="fl">3.314</span><span class="op">,</span> <span class="fl">1.159</span><span class="op">,</span> <span class="fl">9.926</span><span class="op">,</span> <span class="fl">6.654</span><span class="op">,</span></span>
+<span id="cb14-8"><a href="#cb14-8"></a>        <span class="fl">4.331</span><span class="op">,</span> <span class="fl">9.115</span><span class="op">,</span> <span class="fl">6.992</span><span class="op">,</span> <span class="fl">4.665</span><span class="op">,</span></span>
+<span id="cb14-9"><a href="#cb14-9"></a>        <span class="fl">1.433</span><span class="op">,</span> <span class="fl">5.911</span><span class="op">,</span> <span class="fl">2.699</span><span class="op">,</span> <span class="fl">5.466</span><span class="op">,</span></span>
+<span id="cb14-10"><a href="#cb14-10"></a>        <span class="fl">3.143</span><span class="op">,</span> <span class="fl">1.591</span><span class="op">,</span> <span class="fl">9.269</span><span class="op">,</span> <span class="fl">6.546</span><span class="op">,</span></span>
+<span id="cb14-11"><a href="#cb14-11"></a>        <span class="fl">3.314</span><span class="op">,</span> <span class="fl">1.159</span><span class="op">,</span> <span class="fl">9.926</span><span class="op">,</span> <span class="fl">6.654</span></span>
+<span id="cb14-12"><a href="#cb14-12"></a>    <span class="op">},</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span></span>
+<span id="cb14-13"><a href="#cb14-13"></a>    <span class="at">const</span> <span class="dt">int</span> pth_row <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb14-14"><a href="#cb14-14"></a>    <span class="at">const</span> <span class="dt">int</span> qth_row <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb14-15"><a href="#cb14-15"></a>    println<span class="op">(</span><span class="st">"The matrix Amat"</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb14-16"><a href="#cb14-16"></a>    swap_row<span class="op">(</span>pth_row<span class="op">,</span> qth_row<span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb14-17"><a href="#cb14-17"></a>    println<span class="op">(</span><span class="st">"After the "</span><span class="op">,</span> pth_row<span class="op">+</span><span class="dv">1</span><span class="op">,</span> <span class="st">"th-row and "</span><span class="op">,</span> qth_row<span class="op">+</span><span class="dv">1</span><span class="op">,</span> <span class="st">"th-row have been swapped"</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb14-18"><a href="#cb14-18"></a></span>
+<span id="cb14-19"><a href="#cb14-19"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb14-20"><a href="#cb14-20"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Output</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Valgrind Output</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<pre><code>The matrix Amat
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.314 1.159 9.926 6.654 │
+2 │ 4.331 9.115 6.992 4.665 │
+3 │ 1.433 5.911 2.699 5.466 │
+4 │ 3.143 1.591 9.269 6.546 │
+5 │ 3.314 1.159 9.926 6.654 │
+  └                         ┘
+
+After the 2th-row and 3th-row have been swapped
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.314 1.159 9.926 6.654 │
+2 │ 1.433 5.911 2.699 5.466 │
+3 │ 4.331 9.115 6.992 4.665 │
+4 │ 3.143 1.591 9.269 6.546 │
+5 │ 3.314 1.159 9.926 6.654 │
+  └                         ┘
+
+</code></pre>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<pre><code>==7634== Memcheck, a memory error detector
+==7634== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7634== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==7634== Command: ./build/tutorial/linear_algebra/basic_operator/src_code/prog3/_prog3_matbasop
+==7634== 
+The matrix Amat
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.314 1.159 9.926 6.654 │
+2 │ 4.331 9.115 6.992 4.665 │
+3 │ 1.433 5.911 2.699 5.466 │
+4 │ 3.143 1.591 9.269 6.546 │
+5 │ 3.314 1.159 9.926 6.654 │
+  └                         ┘
+
+After the 2th-row and 3th-row have been swapped
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.314 1.159 9.926 6.654 │
+2 │ 1.433 5.911 2.699 5.466 │
+3 │ 4.331 9.115 6.992 4.665 │
+4 │ 3.143 1.591 9.269 6.546 │
+5 │ 3.314 1.159 9.926 6.654 │
+  └                         ┘
+
+==7634== 
+==7634== HEAP SUMMARY:
+==7634==     in use at exit: 0 bytes in 0 blocks
+==7634==   total heap usage: 15 allocs, 15 frees, 76,832 bytes allocated
+==7634== 
+==7634== All heap blocks were freed -- no leaks are possible
+==7634== 
+==7634== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+</code></pre>
+</div>
+</div>
+</div>
+<p>In the main function of this program, suppose that <span class="math inline">\(A\in\mathscr{M}_{5\times 4}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+A_{5\times 4}=\left(\begin{array}{cccc}
+3.314 &amp; 1.159 &amp; 9.926 &amp; 6.654\\
+\boldsymbol{4.331} &amp; \boldsymbol{9.115} &amp; \boldsymbol{6.992} &amp; \boldsymbol{4.665}\\
+\boldsymbol{1.433} &amp; \boldsymbol{5.911} &amp; \boldsymbol{2.699} &amp; \boldsymbol{5.466}\\
+3.143 &amp; 1.591 &amp; 9.269 &amp; 6.546\\
+3.314 &amp; 1.159 &amp; 9.926 &amp; 6.654
+\end{array}\right)_{5\times 4}
+\]</span></p>
+<p>and we want to swap row <span class="math inline">\(2\)</span> and row <span class="math inline">\(3\)</span> so that our matrix <span class="math inline">\(A\)</span> now becomes</p>
+<p><span class="math display">\[
+A_{5\times 4}=\left(\begin{array}{cccc}
+3.314 &amp; 1.159 &amp; 9.926 &amp; 6.654\\
+\boldsymbol{1.433} &amp; \boldsymbol{5.911} &amp; \boldsymbol{2.699} &amp; \boldsymbol{5.466}\\
+\boldsymbol{4.331} &amp; \boldsymbol{9.115} &amp; \boldsymbol{6.992} &amp; \boldsymbol{4.665}\\
+3.143 &amp; 1.591 &amp; 9.269 &amp; 6.546\\
+3.314 &amp; 1.159 &amp; 9.926 &amp; 6.654
+\end{array}\right)_{5\times 4}
+\]</span></p>
+<p>To do this, first, we initialize a non-<code>const</code> instance of <code>anm::Matrix</code> by the name <code>Amat</code> as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>Matrix Amat <span class="op">{{</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="fl">3.314</span><span class="op">,</span> <span class="fl">1.159</span><span class="op">,</span> <span class="fl">9.926</span><span class="op">,</span> <span class="fl">6.654</span><span class="op">,</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="fl">4.331</span><span class="op">,</span> <span class="fl">9.115</span><span class="op">,</span> <span class="fl">6.992</span><span class="op">,</span> <span class="fl">4.665</span><span class="op">,</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.433</span><span class="op">,</span> <span class="fl">5.911</span><span class="op">,</span> <span class="fl">2.699</span><span class="op">,</span> <span class="fl">5.466</span><span class="op">,</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="fl">3.143</span><span class="op">,</span> <span class="fl">1.591</span><span class="op">,</span> <span class="fl">9.269</span><span class="op">,</span> <span class="fl">6.546</span><span class="op">,</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="fl">3.314</span><span class="op">,</span> <span class="fl">1.159</span><span class="op">,</span> <span class="fl">9.926</span><span class="op">,</span> <span class="fl">6.654</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="op">},</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After that, we define a <code>const</code> <code>int</code> variables to store the row’s indices that we want to swap as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> pth_row <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> <span class="co">// the index of the 2nd-row is 1</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> qth_row <span class="op">=</span> <span class="dv">2</span><span class="op">;</span> <span class="co">// the index of the 3rd-row is 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Before we swap all of components of <code>Amat</code> that’s located at <code>2</code>nd-row by the components at the <code>3</code>rd-row, we print <code>Amat</code> by using the <code>anm::println</code> function.</p>
+<p>Next, we swap the <code>2</code>nd-row and <code>3</code>rd-row of <code>Amat</code> by using the <code>anm::swap_row</code> function as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>swap_row<span class="op">(</span>pth_row<span class="op">,</span> qth_row<span class="op">,</span> Amat<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here, the <code>anm::swap_row</code> function takes <code>4</code>-parameters. The first parameter is <code>pth_row</code>, which is a value of an integral type. The second parameter is <code>qth_row</code>, which is also a value of an integral types. The third parameter is <code>Amat</code> which is a non-<code>const</code> instance of <code>anm::Matrix</code>, the matrix where we want to swap its <code>pth_row</code> and <code>qth_row</code> rows. And finally, <code>start_col</code> is a value of an integral types, by default, <code>start_col=0</code>. Therefore,</p>
+<p><code>anm::swap_row(pth_row, qth_row, Amat)</code></p>
+<p>means swap all of components that’s located at <code>pth_row</code> by the components that’s located at <code>qth_row</code>, start at the first column. And,</p>
+<p><code>anm::swap_row(pth_row, qth_col, Amat, start_col)</code></p>
+<p>means swap all of components that’s located at <code>pth_row</code> by the components that’s located at <code>qth_row</code>, start at the <code>start_col</code>-th column.</p>
+<p>Once we have swapped all of components of <code>Amat</code> that’s located at <code>2</code>nd-row by the components of <code>3</code>rd-row, we print <code>Amat</code> once again by using the <code>anm::println</code> to see the different before and after swapped. And as we can see it from the Output, we have swapped all of the <code>2</code>nd-row components of <code>Amat</code> by the <code>3</code>rd-row components, successfully.</p>
+<p>Here is an example if we want to swap any 2-rows of the matrix start at a particular coloumn.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb20-1"><a href="#cb20-1"></a><span class="pp">#include </span><span class="im">&lt;paket/Matrix.hpp&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2"></a><span class="pp">#include </span><span class="im">&lt;paket/Seq.hpp&gt;</span></span>
+<span id="cb20-3"><a href="#cb20-3"></a><span class="pp">#include </span><span class="im">&lt;paket/println.hpp&gt;</span></span>
+<span id="cb20-4"><a href="#cb20-4"></a><span class="kw">using</span> <span class="kw">namespace</span> anm<span class="op">;</span></span>
+<span id="cb20-5"><a href="#cb20-5"></a></span>
+<span id="cb20-6"><a href="#cb20-6"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb20-7"><a href="#cb20-7"></a>    Matrix Amat <span class="op">{{</span></span>
+<span id="cb20-8"><a href="#cb20-8"></a>        <span class="fl">3.159</span><span class="op">,</span> <span class="fl">6.274</span><span class="op">,</span> <span class="fl">2.671</span><span class="op">,</span> <span class="fl">9.215</span><span class="op">,</span></span>
+<span id="cb20-9"><a href="#cb20-9"></a>        <span class="fl">9.315</span><span class="op">,</span> <span class="fl">4.627</span><span class="op">,</span> <span class="fl">1.267</span><span class="op">,</span> <span class="fl">5.921</span><span class="op">,</span></span>
+<span id="cb20-10"><a href="#cb20-10"></a>        <span class="fl">5.931</span><span class="op">,</span> <span class="fl">7.462</span><span class="op">,</span> <span class="fl">7.126</span><span class="op">,</span> <span class="fl">1.592</span><span class="op">,</span></span>
+<span id="cb20-11"><a href="#cb20-11"></a>        <span class="fl">1.593</span><span class="op">,</span> <span class="fl">2.746</span><span class="op">,</span> <span class="fl">6.712</span><span class="op">,</span> <span class="fl">2.159</span></span>
+<span id="cb20-12"><a href="#cb20-12"></a>    <span class="op">},</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span></span>
+<span id="cb20-13"><a href="#cb20-13"></a>    <span class="at">const</span> <span class="dt">int</span> pth_row <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb20-14"><a href="#cb20-14"></a>    <span class="at">const</span> <span class="dt">int</span> qth_row <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb20-15"><a href="#cb20-15"></a>    <span class="at">const</span> <span class="dt">int</span> start_col <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb20-16"><a href="#cb20-16"></a>    println<span class="op">(</span><span class="st">"The matrix A is "</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb20-17"><a href="#cb20-17"></a>    swap_row<span class="op">(</span>pth_row<span class="op">,</span> qth_row<span class="op">,</span> Amat<span class="op">,</span> start_col<span class="op">);</span></span>
+<span id="cb20-18"><a href="#cb20-18"></a>    print<span class="op">(</span><span class="st">"After the "</span><span class="op">,</span> pth_row<span class="op">+</span><span class="dv">1</span><span class="op">,</span> <span class="st">"th-row and "</span><span class="op">,</span> qth_row<span class="op">+</span><span class="dv">1</span><span class="op">,</span> <span class="st">"th-row have been swapped"</span><span class="op">);</span></span>
+<span id="cb20-19"><a href="#cb20-19"></a>    println<span class="op">(</span><span class="st">" start at column "</span><span class="op">,</span> start_col<span class="op">+</span><span class="dv">1</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb20-20"><a href="#cb20-20"></a></span>
+<span id="cb20-21"><a href="#cb20-21"></a></span>
+<span id="cb20-22"><a href="#cb20-22"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb20-23"><a href="#cb20-23"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Output</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Valgrind Output</a></li></ul>
+<div class="tab-content">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<pre><code>The matrix A is 
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.159 6.274 2.671 9.215 │
+2 │ 9.315 4.627 1.267 5.921 │
+3 │ 5.931 7.462 7.126 1.592 │
+4 │ 1.593 2.746 6.712 2.159 │
+  └                         ┘
+
+After the 2th-row and 3th-row have been swapped start at column 2
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.159 6.274 2.671 9.215 │
+2 │ 9.315 7.462 7.126 1.592 │
+3 │ 5.931 4.627 1.267 5.921 │
+4 │ 1.593 2.746 6.712 2.159 │
+  └                         ┘
+
+</code></pre>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<pre><code>==7656== Memcheck, a memory error detector
+==7656== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7656== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==7656== Command: ./build/tutorial/linear_algebra/basic_operator/src_code/prog4/_prog4_matbasop
+==7656== 
+The matrix A is 
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.159 6.274 2.671 9.215 │
+2 │ 9.315 4.627 1.267 5.921 │
+3 │ 5.931 7.462 7.126 1.592 │
+4 │ 1.593 2.746 6.712 2.159 │
+  └                         ┘
+
+After the 2th-row and 3th-row have been swapped start at column 2
+        1     2     3     4 
+  ┌                         ┐
+1 │ 3.159 6.274 2.671 9.215 │
+2 │ 9.315 7.462 7.126 1.592 │
+3 │ 5.931 4.627 1.267 5.921 │
+4 │ 1.593 2.746 6.712 2.159 │
+  └                         ┘
+
+==7656== 
+==7656== HEAP SUMMARY:
+==7656==     in use at exit: 0 bytes in 0 blocks
+==7656==   total heap usage: 12 allocs, 12 frees, 76,032 bytes allocated
+==7656== 
+==7656== All heap blocks were freed -- no leaks are possible
+==7656== 
+==7656== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+</code></pre>
+</div>
+</div>
+</div>
+<p>In the main function of this program, suppose that <span class="math inline">\(A\in\mathscr{M}_{4}\left(\mathbb{R}\right)\)</span> such that</p>
+<p><span class="math display">\[
+A_{4\times 4}=\left(\begin{array}{cccc}
+3.159 &amp; 6.274 &amp; 2.671 &amp; 9.215\\
+9.315 &amp; \boldsymbol{4.627} &amp; \boldsymbol{1.267} &amp; \boldsymbol{5.921}\\
+5.931 &amp; \boldsymbol{7.462} &amp; \boldsymbol{7.126} &amp; \boldsymbol{1.592}\\
+1.593 &amp; 2.746 &amp; 6.712 &amp; 2.159
+\end{array}\right)_{4\times 4}
+\]</span></p>
+<p>and we want to swap row <span class="math inline">\(2\)</span> and row <span class="math inline">\(3\)</span> start at column <span class="math inline">\(2\)</span> so that our <span class="math inline">\(A\)</span> matrix now becomes</p>
+<p><span class="math display">\[
+A_{4\times 4}=\left(\begin{array}{cccc}
+3.159 &amp; 6.274 &amp; 2.671 &amp; 9.215\\
+5.931 &amp; \boldsymbol{7.462} &amp; \boldsymbol{7.126} &amp; \boldsymbol{1.592}\\
+9.315 &amp; \boldsymbol{4.627} &amp; \boldsymbol{1.267} &amp; \boldsymbol{5.921}\\
+1.593 &amp; 2.746 &amp; 6.712 &amp; 2.159
+\end{array}\right)_{4\times 4}
+\]</span></p>
+<p>To do this, first we initialize a non-<code>const</code> instance of <code>anm::Matrix</code> by the name <code>Amat</code> as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>Matrix Amat <span class="op">{{</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="fl">3.159</span><span class="op">,</span> <span class="fl">6.274</span><span class="op">,</span> <span class="fl">2.671</span><span class="op">,</span> <span class="fl">9.215</span><span class="op">,</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="fl">9.315</span><span class="op">,</span> <span class="fl">4.627</span><span class="op">,</span> <span class="fl">1.267</span><span class="op">,</span> <span class="fl">5.921</span><span class="op">,</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="fl">5.931</span><span class="op">,</span> <span class="fl">7.462</span><span class="op">,</span> <span class="fl">7.126</span><span class="op">,</span> <span class="fl">1.592</span><span class="op">,</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.593</span><span class="op">,</span> <span class="fl">2.746</span><span class="op">,</span> <span class="fl">6.712</span><span class="op">,</span> <span class="fl">2.159</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="op">},</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After that, we define 2 <code>const</code> <code>int</code> variables to store the indices of the rows that want to be swapped, and 1 <code>const</code> <code>int</code> variable to store at what column should we start the swap. The definition of these variables is as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> pth_row <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> <span class="co">// the index of the 2nd-row is 1</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> qth_row <span class="op">=</span> <span class="dv">2</span><span class="op">;</span> <span class="co">// the index of the 3rd-row is 2</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> start_col <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> <span class="co">// the index of the 2nd-column is 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After that, we print the matrix <code>Amat</code> before swap by using the <code>anm::println</code> function.</p>
+<p>Next, we swap all of components of <code>Amat</code> that’s located at <code>2</code>nd-row by the components of the <code>3</code>rd-row, start at <code>2</code>nd-column by using the <code>anm::swap_row</code> as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>swap_row<span class="op">(</span>pth_row<span class="op">,</span> qth_row<span class="op">,</span> Amat<span class="op">,</span> start_col<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Finally, we print the matrix <code>Amat</code> by using the <code>anm::println</code> function. And as we can see it from the Output, all of the components that’s located at the <code>2</code>nd-row have been swapped by the components that’s located at <code>3</code>rd-row, start at <code>2</code>nd-column.</p>
+</section>
+<section id="swap-any-2-columns-of-the-matrix" class="level2">
+<h2 class="anchored" data-anchor-id="swap-any-2-columns-of-the-matrix">Swap Any 2-Columns Of The Matrix</h2>
+<p>Here is an example</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb26-1"><a href="#cb26-1"></a><span class="pp">#include </span><span class="im">&lt;paket/Matrix.hpp&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2"></a><span class="pp">#include </span><span class="im">&lt;paket/println.hpp&gt;</span></span>
+<span id="cb26-3"><a href="#cb26-3"></a><span class="kw">using</span> <span class="kw">namespace</span> anm<span class="op">;</span></span>
+<span id="cb26-4"><a href="#cb26-4"></a></span>
+<span id="cb26-5"><a href="#cb26-5"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb26-6"><a href="#cb26-6"></a>    Matrix Amat <span class="op">{{</span></span>
+<span id="cb26-7"><a href="#cb26-7"></a>        <span class="fl">5.931</span><span class="op">,</span> <span class="fl">7.462</span><span class="op">,</span> <span class="fl">7.126</span><span class="op">,</span> <span class="fl">1.592</span><span class="op">,</span></span>
+<span id="cb26-8"><a href="#cb26-8"></a>        <span class="fl">1.593</span><span class="op">,</span> <span class="fl">2.746</span><span class="op">,</span> <span class="fl">6.712</span><span class="op">,</span> <span class="fl">2.159</span><span class="op">,</span></span>
+<span id="cb26-9"><a href="#cb26-9"></a>        <span class="fl">3.159</span><span class="op">,</span> <span class="fl">6.274</span><span class="op">,</span> <span class="fl">1.267</span><span class="op">,</span> <span class="fl">5.921</span><span class="op">,</span></span>
+<span id="cb26-10"><a href="#cb26-10"></a>        <span class="fl">5.931</span><span class="op">,</span> <span class="fl">7.462</span><span class="op">,</span> <span class="fl">7.126</span><span class="op">,</span> <span class="fl">1.592</span></span>
+<span id="cb26-11"><a href="#cb26-11"></a>    <span class="op">},</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span></span>
+<span id="cb26-12"><a href="#cb26-12"></a>    <span class="at">const</span> <span class="dt">int</span> pth_col <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb26-13"><a href="#cb26-13"></a>    <span class="at">const</span> <span class="dt">int</span> qth_col <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb26-14"><a href="#cb26-14"></a>    println<span class="op">(</span><span class="st">"The matrix A is"</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb26-15"><a href="#cb26-15"></a>    swap_col<span class="op">(</span>pth_col<span class="op">,</span> qth_col<span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb26-16"><a href="#cb26-16"></a>    println<span class="op">(</span><span class="st">"After the "</span><span class="op">,</span> pth_col<span class="op">+</span><span class="dv">1</span><span class="op">,</span> <span class="st">"th-column and "</span><span class="op">,</span> qth_col<span class="op">+</span><span class="dv">1</span><span class="op">,</span> <span class="st">"th-column have been swapped"</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb26-17"><a href="#cb26-17"></a></span>
+<span id="cb26-18"><a href="#cb26-18"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb26-19"><a href="#cb26-19"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">Output</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">Valgrind Output</a></li></ul>
+<div class="tab-content">
+<div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
+<pre><code>The matrix A is
+        1     2     3     4 
+  ┌                         ┐
+1 │ 5.931 7.462 7.126 1.592 │
+2 │ 1.593 2.746 6.712 2.159 │
+3 │ 3.159 6.274 1.267 5.921 │
+4 │ 5.931 7.462 7.126 1.592 │
+  └                         ┘
+
+After the 2th-column and 4th-column have been swapped
+        1     2     3     4 
+  ┌                         ┐
+1 │ 5.931 1.592 7.126 7.462 │
+2 │ 1.593 2.159 6.712 2.746 │
+3 │ 3.159 5.921 1.267 6.274 │
+4 │ 5.931 1.592 7.126 7.462 │
+  └                         ┘
+
+</code></pre>
+</div>
+<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
+<pre><code>==7677== Memcheck, a memory error detector
+==7677== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7677== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==7677== Command: ./build/tutorial/linear_algebra/basic_operator/src_code/prog5/_prog5_matbasop
+==7677== 
+The matrix A is
+        1     2     3     4 
+  ┌                         ┐
+1 │ 5.931 7.462 7.126 1.592 │
+2 │ 1.593 2.746 6.712 2.159 │
+3 │ 3.159 6.274 1.267 5.921 │
+4 │ 5.931 7.462 7.126 1.592 │
+  └                         ┘
+
+After the 2th-column and 4th-column have been swapped
+        1     2     3     4 
+  ┌                         ┐
+1 │ 5.931 1.592 7.126 7.462 │
+2 │ 1.593 2.159 6.712 2.746 │
+3 │ 3.159 5.921 1.267 6.274 │
+4 │ 5.931 1.592 7.126 7.462 │
+  └                         ┘
+
+==7677== 
+==7677== HEAP SUMMARY:
+==7677==     in use at exit: 0 bytes in 0 blocks
+==7677==   total heap usage: 15 allocs, 15 frees, 76,416 bytes allocated
+==7677== 
+==7677== All heap blocks were freed -- no leaks are possible
+==7677== 
+==7677== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+
+</code></pre>
+</div>
+</div>
+</div>
+<p>In the main function of this program, suppose that <span class="math inline">\(A\in\mathscr{M}_{4}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+A_{4\times 4}=\left(\begin{array}{cccc}
+5.931 &amp; \boldsymbol{7.462} &amp; 7.126 &amp; \boldsymbol{1.592}\\
+1.593 &amp; \boldsymbol{2.746} &amp; 6.712 &amp; \boldsymbol{2.159}\\
+3.159 &amp; \boldsymbol{6.274} &amp; 1.267 &amp; \boldsymbol{5.921}\\
+5.931 &amp; \boldsymbol{7.462} &amp; 7.126 &amp; \boldsymbol{1.592}
+\end{array}\right)_{4\times 4}
+\]</span></p>
+<p>And we want to swap all of components that’s located at <span class="math inline">\(2\)</span>nd-column by the <span class="math inline">\(4\)</span>th-column so that the matrix <span class="math inline">\(A\)</span> now becomes</p>
+<p><span class="math display">\[
+A_{4\times 4}=\left(\begin{array}{cccc}
+5.931 &amp; \boldsymbol{1.592} &amp; 7.126 &amp; \boldsymbol{7.462}\\
+1.593 &amp; \boldsymbol{2.159} &amp; 6.712 &amp; \boldsymbol{2.746}\\
+3.159 &amp; \boldsymbol{5.921} &amp; 1.267 &amp; \boldsymbol{6.274}\\
+5.931 &amp; \boldsymbol{1.592} &amp; 7.126 &amp; \boldsymbol{7.462}
+\end{array}\right)_{4\times 4}
+\]</span></p>
+<p>To achive this, first, we initialize a non-<code>const</code> instance of <code>anm::Matrix</code> by the name <code>Amat</code> as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>Matrix Amat <span class="op">{{</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    <span class="fl">5.931</span><span class="op">,</span> <span class="fl">7.462</span><span class="op">,</span> <span class="fl">7.126</span><span class="op">,</span> <span class="fl">1.592</span><span class="op">,</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.593</span><span class="op">,</span> <span class="fl">2.746</span><span class="op">,</span> <span class="fl">6.712</span><span class="op">,</span> <span class="fl">2.159</span><span class="op">,</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="fl">3.159</span><span class="op">,</span> <span class="fl">6.274</span><span class="op">,</span> <span class="fl">1.267</span><span class="op">,</span> <span class="fl">5.921</span><span class="op">,</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    <span class="fl">5.931</span><span class="op">,</span> <span class="fl">7.462</span><span class="op">,</span> <span class="fl">7.126</span><span class="op">,</span> <span class="fl">1.592</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="op">},</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">4</span><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After that, we define 2 <code>const</code> <code>int</code> variables by the name <code>pth_col</code> and <code>qth_col</code> to store indices of the columns that want to be swapped as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> pth_col <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> <span class="co">// the index of 2nd-column is 1</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> qth_col <span class="op">=</span> <span class="dv">3</span><span class="op">;</span> <span class="co">// the index of 4th-column is 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then we print the matrix <code>Amat</code> before swap by using the <code>anm::println</code> function.</p>
+<p>Next, we swap all of the components of <code>Amat</code> that’s located at <code>2</code>nd-column by the components that’s located at <code>4th</code>-column by using the <code>anm::swap_col</code> function as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>swap_col<span class="op">(</span>pth_col<span class="op">,</span> qth_col<span class="op">,</span> Amat<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here, the <code>anm::swap_col</code> function takes 4 parameters. The first parameter is <code>pth_col</code> which is a value of an integral types. The second parameter is <code>qth_col</code> which is also a value of an integral types. The third parameter is a non-<code>const</code> instance of <code>anm::Matrix</code> for which we want to swap its <code>pth_col</code>-th and <code>qth_col</code>-th columns. The fourth parameter is <code>start_row</code> which is a value of an integral types, and by default, <code>start_row=0</code>. Therefore,</p>
+<p><code>swap_col(pth_col, qth_col, Amat)</code></p>
+<p>means swap all of components of <code>Amat</code> that’s located at <code>pth_col</code> by the components that’s located at <code>qth_col</code>, start at the <code>1</code>st-row. And the following code</p>
+<p><code>swap_col(pth_col, qth_col, Amat, start_row)</code></p>
+<p>means swap all of compnents of <code>Amat</code> that’s located at <code>pth_col</code> by the components that’s located at <code>qth_col</code>, start at the <code>start_row</code>th-row.</p>
+<p>Finally, we print the matrix <code>Amat</code> after swap by using the <code>anm::println</code> function. And as we can see it from the output, we have swapped column <code>2</code> and column <code>4</code>, successfully.</p>
+<p>Here is an example to swap any 2 columns of the matrix start at a particular row.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb32-1"><a href="#cb32-1"></a><span class="pp">#include </span><span class="im">&lt;paket/Matrix.hpp&gt;</span></span>
+<span id="cb32-2"><a href="#cb32-2"></a><span class="pp">#include </span><span class="im">&lt;paket/println.hpp&gt;</span></span>
+<span id="cb32-3"><a href="#cb32-3"></a><span class="kw">using</span> <span class="kw">namespace</span> anm<span class="op">;</span></span>
+<span id="cb32-4"><a href="#cb32-4"></a></span>
+<span id="cb32-5"><a href="#cb32-5"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb32-6"><a href="#cb32-6"></a>    Matrix Amat <span class="op">{{</span></span>
+<span id="cb32-7"><a href="#cb32-7"></a>        <span class="dv">3</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">9</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb32-8"><a href="#cb32-8"></a>        <span class="dv">1</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="op">-</span><span class="dv">9</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb32-9"><a href="#cb32-9"></a>        <span class="dv">2</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="op">-</span><span class="dv">5</span><span class="op">,</span> <span class="dv">9</span><span class="op">,</span></span>
+<span id="cb32-10"><a href="#cb32-10"></a>        <span class="dv">9</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="op">-</span><span class="dv">3</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span></span>
+<span id="cb32-11"><a href="#cb32-11"></a>        <span class="dv">5</span><span class="op">,</span> <span class="dv">9</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="dv">3</span></span>
+<span id="cb32-12"><a href="#cb32-12"></a>    <span class="op">},</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">5</span><span class="op">};</span></span>
+<span id="cb32-13"><a href="#cb32-13"></a>    <span class="at">const</span> <span class="dt">int</span> pth_col <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb32-14"><a href="#cb32-14"></a>    <span class="at">const</span> <span class="dt">int</span> qth_col <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb32-15"><a href="#cb32-15"></a>    <span class="at">const</span> <span class="dt">int</span> start_row <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb32-16"><a href="#cb32-16"></a>    println<span class="op">(</span><span class="st">"The matrix A is"</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb32-17"><a href="#cb32-17"></a>    swap_col<span class="op">(</span>pth_col<span class="op">,</span> qth_col<span class="op">,</span> Amat<span class="op">,</span> start_row<span class="op">);</span></span>
+<span id="cb32-18"><a href="#cb32-18"></a>    print<span class="op">(</span><span class="st">"After the "</span><span class="op">,</span> pth_col<span class="op">+</span><span class="dv">1</span><span class="op">,</span> <span class="st">"th-column and "</span><span class="op">,</span> qth_col<span class="op">+</span><span class="dv">1</span><span class="op">,</span> <span class="st">"th-column have been swapped "</span><span class="op">);</span></span>
+<span id="cb32-19"><a href="#cb32-19"></a>    println<span class="op">(</span><span class="st">"Start at "</span><span class="op">,</span> start_row<span class="op">+</span><span class="dv">1</span><span class="op">,</span> <span class="st">"th-row"</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb32-20"><a href="#cb32-20"></a></span>
+<span id="cb32-21"><a href="#cb32-21"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb32-22"><a href="#cb32-22"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">Output</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">Valgrind Output</a></li></ul>
+<div class="tab-content">
+<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
+<pre><code>The matrix A is
+     1  2  3  4  5 
+  ┌                ┐
+1 │  3  5  9  2  1 │
+2 │  1  3  5 -9  2 │
+3 │  2  1  3 -5  9 │
+4 │  9  2  1 -3  5 │
+5 │  5  9  2 -1  3 │
+  └                ┘
+
+After the 2th-column and 4th-column have been swapped Start at 2th-row
+     1  2  3  4  5 
+  ┌                ┐
+1 │  3  5  9  2  1 │
+2 │  1 -9  5  3  2 │
+3 │  2 -5  3  1  9 │
+4 │  9 -3  1  2  5 │
+5 │  5 -1  2  9  3 │
+  └                ┘
+
+
+
+</code></pre>
+</div>
+<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
+<pre><code>==7699== Memcheck, a memory error detector
+==7699== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7699== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==7699== Command: ./build/tutorial/linear_algebra/basic_operator/src_code/prog6/_prog6_matbasop
+==7699== 
+The matrix A is
+     1  2  3  4  5 
+  ┌                ┐
+1 │  3  5  9  2  1 │
+2 │  1  3  5 -9  2 │
+3 │  2  1  3 -5  9 │
+4 │  9  2  1 -3  5 │
+5 │  5  9  2 -1  3 │
+  └                ┘
+
+After the 2th-column and 4th-column have been swapped Start at 2th-row
+     1  2  3  4  5 
+  ┌                ┐
+1 │  3  5  9  2  1 │
+2 │  1 -9  5  3  2 │
+3 │  2 -5  3  1  9 │
+4 │  9 -3  1  2  5 │
+5 │  5 -1  2  9  3 │
+  └                ┘
+
+==7699== 
+==7699== HEAP SUMMARY:
+==7699==     in use at exit: 0 bytes in 0 blocks
+==7699==   total heap usage: 13 allocs, 13 frees, 75,852 bytes allocated
+==7699== 
+==7699== All heap blocks were freed -- no leaks are possible
+==7699== 
+==7699== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+
+</code></pre>
+</div>
+</div>
+</div>
+<p>In this main program, suppose that <span class="math inline">\(A\in\mathscr{M}_{5}\left(\mathbb{R}\right)\)</span> such that</p>
+<p><span class="math display">\[
+A_{5\times 5}=\left(\begin{array}{ccccc}
+    3 &amp; 5 &amp; 9 &amp; 2 &amp; 1\\
+    1 &amp; \boldsymbol{3} &amp; 5 &amp; \boldsymbol{-9} &amp; 2\\
+    2 &amp; \boldsymbol{1} &amp; 3 &amp; \boldsymbol{-5} &amp; 9\\
+    9 &amp; \boldsymbol{2} &amp; 1 &amp; \boldsymbol{-3} &amp; 5\\
+    5 &amp; \boldsymbol{9} &amp; 2 &amp; \boldsymbol{-1} &amp; 3
+\end{array}\right)_{5\times 5}
+\]</span></p>
+<p>and we want to swap column <span class="math inline">\(2\)</span> and <span class="math inline">\(4\)</span>, start at row <span class="math inline">\(2\)</span>, so that the matrix <span class="math inline">\(A\)</span> now becomes</p>
+<p><span class="math display">\[
+A_{5\times 5}=\left(\begin{array}{ccccc}
+    3 &amp; 5 &amp; 9 &amp; 2 &amp; 1\\
+    1 &amp; \boldsymbol{-9} &amp; 5 &amp; \boldsymbol{3}&amp; 2\\
+    2 &amp; \boldsymbol{-5} &amp; 3 &amp; \boldsymbol{1}&amp; 9\\
+    9 &amp; \boldsymbol{-3} &amp; 1 &amp; \boldsymbol{2}&amp; 5\\
+    5 &amp; \boldsymbol{-1} &amp; 2 &amp; \boldsymbol{9}&amp; 3
+\end{array}\right)_{5\times 5}
+\]</span></p>
+<p>To do this, first, we initialize a non-<code>const</code> instance of <code>anm::Matrix</code> by the name <code>Amat</code> as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>Matrix Amat <span class="op">{{</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    <span class="dv">3</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">9</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="op">-</span><span class="dv">9</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="op">-</span><span class="dv">5</span><span class="op">,</span> <span class="dv">9</span><span class="op">,</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    <span class="dv">9</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="op">-</span><span class="dv">3</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>    <span class="dv">5</span><span class="op">,</span> <span class="dv">9</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="dv">3</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="op">},</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">5</span><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After that, we define 2 <code>const</code> <code>int</code> variables by the name <code>pth_col</code> and <code>qth_col</code>, the indices of the columns that we want to swap, and 1 <code>const</code> <code>int</code> variable by the name <code>start_row</code>. So, these variables are defined as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> pth_col <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> <span class="co">// the index of the 2nd-column is 1</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> qth_col <span class="op">=</span> <span class="dv">3</span><span class="op">;</span> <span class="co">// the index of the 4th-column is 3</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> start_row <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> <span class="co">// the index of the 2nd-row is 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then, we print the matrix <code>Amat</code> before swap by using the <code>anm::println</code> function.</p>
+<p>Next, we swap <code>2</code>nd-column and <code>4</code>th-column of <code>Amat</code> start at <code>2</code>nd-row by using the <code>anm::swap_col</code> function as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>swap_col<span class="op">(</span>pth_col<span class="op">,</span> qth_col<span class="op">,</span> Amat<span class="op">,</span> start_row<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Finally, we print the matrix <code>Amat</code> after swap by using the <code>anm::println</code> function. And as we can see it from the Output, we have successfully swap the <code>2</code>nd-column and the <code>4</code>th-column start at <code>2</code>th-row.</p>
+</section>
+<section id="transpose-of-a-matrix" class="level2">
+<h2 class="anchored" data-anchor-id="transpose-of-a-matrix">Transpose Of A Matrix</h2>
+<p>The transpose is a function which is defined as follows</p>
+<p><span class="math display">\[
+\begin{align}
+\left(\cdot\right)^{\top}\colon &amp; \,\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\to\mathscr{M}_{n\times m}\left(\mathbb{R}\right)\\
+\textrm{s.t.,} &amp; \,\textrm{let }A\in\mathscr{M}_{m\times n}\left(\mathbb{R}\right)\\
+    &amp; \,\textrm{where }A=\left(a_{ij}\right)\\
+    &amp; \,\textrm{then }A\mapsto A^{\top}\coloneqq\left(a_{ij}^{\top}\right)=\left(a_{ji}\right)
+\end{align}
+\]</span></p>
+<p>So, if <span class="math inline">\(A\in\mathscr{M}_{3\times 5}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+A_{3\times5}=\left(\begin{array}{ccccc}
+\blacksquare &amp; \blacksquare &amp; \blacksquare &amp; \blacksquare &amp; \blacksquare\\
+\bigstar &amp; \bigstar &amp; \bigstar &amp; \bigstar &amp; \bigstar\\
+\blacklozenge &amp; \blacklozenge &amp; \blacklozenge &amp; \blacklozenge &amp; \blacklozenge
+\end{array}\right)_{3\times5}
+\]</span></p>
+<p>then</p>
+<p><span class="math display">\[
+\begin{align}
+A\mapsto A^{\top}&amp;\coloneqq\left(\begin{array}{ccccc}
+\blacksquare &amp; \blacksquare &amp; \blacksquare &amp; \blacksquare &amp; \blacksquare\\
+\bigstar &amp; \bigstar &amp; \bigstar &amp; \bigstar &amp; \bigstar\\
+\blacklozenge &amp; \blacklozenge &amp; \blacklozenge &amp; \blacklozenge &amp; \blacklozenge
+\end{array}\right)^{\top}\\&amp;=\left(\begin{array}{ccc}
+\blacksquare &amp; \bigstar &amp; \blacklozenge\\
+\blacksquare &amp; \bigstar &amp; \blacklozenge\\
+\blacksquare &amp; \bigstar &amp; \blacklozenge\\
+\blacksquare &amp; \bigstar &amp; \blacklozenge\\
+\blacksquare &amp; \bigstar &amp; \blacklozenge
+\end{array}\right)_{5\times3}
+\end{align}
+\]</span></p>
+<p>Here is an example</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb38-1"><a href="#cb38-1"></a><span class="pp">#include </span><span class="im">&lt;paket/Matrix.hpp&gt;</span></span>
+<span id="cb38-2"><a href="#cb38-2"></a><span class="pp">#include </span><span class="im">&lt;paket/println.hpp&gt;</span></span>
+<span id="cb38-3"><a href="#cb38-3"></a><span class="kw">using</span> <span class="kw">namespace</span> anm<span class="op">;</span></span>
+<span id="cb38-4"><a href="#cb38-4"></a></span>
+<span id="cb38-5"><a href="#cb38-5"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb38-6"><a href="#cb38-6"></a>    <span class="at">const</span> Matrix Amat <span class="op">{{</span></span>
+<span id="cb38-7"><a href="#cb38-7"></a>        <span class="fl">2.123</span><span class="op">,</span> <span class="fl">7.675</span><span class="op">,</span> <span class="fl">6.215</span><span class="op">,</span> <span class="fl">4.123</span><span class="op">,</span> <span class="fl">5.141</span><span class="op">,</span></span>
+<span id="cb38-8"><a href="#cb38-8"></a>        <span class="fl">3.212</span><span class="op">,</span> <span class="fl">5.767</span><span class="op">,</span> <span class="fl">5.612</span><span class="op">,</span> <span class="fl">3.412</span><span class="op">,</span> <span class="fl">1.514</span><span class="op">,</span></span>
+<span id="cb38-9"><a href="#cb38-9"></a>        <span class="fl">2.321</span><span class="op">,</span> <span class="fl">7.576</span><span class="op">,</span> <span class="fl">1.562</span><span class="op">,</span> <span class="fl">2.341</span><span class="op">,</span> <span class="fl">4.151</span></span>
+<span id="cb38-10"><a href="#cb38-10"></a>    <span class="op">},</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">5</span><span class="op">};</span></span>
+<span id="cb38-11"><a href="#cb38-11"></a>    <span class="at">const</span> <span class="kw">auto</span> Amat_tr <span class="op">=</span> <span class="fu">tr</span><span class="op">(</span>Amat<span class="op">);</span></span>
+<span id="cb38-12"><a href="#cb38-12"></a>    println<span class="op">(</span><span class="st">"The matrix A is"</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb38-13"><a href="#cb38-13"></a>    println<span class="op">(</span><span class="st">"The transpose of the matrix A is"</span><span class="op">,</span> Amat_tr<span class="op">);</span></span>
+<span id="cb38-14"><a href="#cb38-14"></a></span>
+<span id="cb38-15"><a href="#cb38-15"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb38-16"><a href="#cb38-16"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">Output</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">Valgrind Output</a></li></ul>
+<div class="tab-content">
+<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
+<pre><code>The matrix A is
+        1     2     3     4     5 
+  ┌                               ┐
+1 │ 2.123 7.675 6.215 4.123 5.141 │
+2 │ 3.212 5.767 5.612 3.412 1.514 │
+3 │ 2.321 7.576 1.562 2.341 4.151 │
+  └                               ┘
+
+The transpose of the matrix A is
+        1     2     3 
+  ┌                   ┐
+1 │ 2.123 3.212 2.321 │
+2 │ 7.675 5.767 7.576 │
+3 │ 6.215 5.612 1.562 │
+4 │ 4.123 3.412 2.341 │
+5 │ 5.141 1.514 4.151 │
+  └                   ┘
+
+</code></pre>
+</div>
+<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
+<pre><code>==7716== Memcheck, a memory error detector
+==7716== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==7716== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==7716== Command: ./build/tutorial/linear_algebra/basic_operator/src_code/prog7/_prog7_matbasop
+==7716== 
+The matrix A is
+        1     2     3     4     5 
+  ┌                               ┐
+1 │ 2.123 7.675 6.215 4.123 5.141 │
+2 │ 3.212 5.767 5.612 3.412 1.514 │
+3 │ 2.321 7.576 1.562 2.341 4.151 │
+  └                               ┘
+
+The transpose of the matrix A is
+        1     2     3 
+  ┌                   ┐
+1 │ 2.123 3.212 2.321 │
+2 │ 7.675 5.767 7.576 │
+3 │ 6.215 5.612 1.562 │
+4 │ 4.123 3.412 2.341 │
+5 │ 5.141 1.514 4.151 │
+  └                   ┘
+
+==7716== 
+==7716== HEAP SUMMARY:
+==7716==     in use at exit: 0 bytes in 0 blocks
+==7716==   total heap usage: 13 allocs, 13 frees, 76,072 bytes allocated
+==7716== 
+==7716== All heap blocks were freed -- no leaks are possible
+==7716== 
+==7716== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+</code></pre>
+</div>
+</div>
+</div>
+<p>In the main function of this program, suppose that <span class="math inline">\(A\in\mathscr{M}_{3\times 5}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+A_{3\times 5}=\left(\begin{array}{ccccc}
+2.123 &amp; 7.675 &amp; 6.215 &amp; 4.123 &amp; 5.141\\
+3.212 &amp; 5.767 &amp; 5.612 &amp; 3.412 &amp; 1.514\\
+2.321 &amp; 7.576 &amp; 1.562 &amp; 2.341 &amp; 4.151
+\end{array}\right)_{3\times 5}
+\]</span></p>
+<p>and we want to compute the transpose of the matrix <span class="math inline">\(A\)</span> as follows,</p>
+<p><span class="math display">\[
+\begin{align}
+A^{\top}_{3\times 5}&amp;\coloneqq\left(\begin{array}{ccccc}
+2.123 &amp; 7.675 &amp; 6.215 &amp; 4.123 &amp; 5.141\\
+3.212 &amp; 5.767 &amp; 5.612 &amp; 3.412 &amp; 1.514\\
+2.321 &amp; 7.576 &amp; 1.562 &amp; 2.341 &amp; 4.151
+\end{array}\right)^{\top}_{3\times 5}\\
+&amp;=\left(\begin{array}{ccc}
+2.123 &amp; 3.212 &amp; 2.321\\
+7.675 &amp; 5.767 &amp; 7.576\\
+6.215 &amp; 5.612 &amp; 1.562\\
+4.123 &amp; 3.412 &amp; 2.341\\
+5.141 &amp; 1.514 &amp; 4.151
+\end{array}\right)_{5\times 3}\eqqcolon B_{5\times 3}
+\end{align}
+\]</span></p>
+<p>So we have that</p>
+<p><span class="math display">\[
+A^{\top}_{3\times 5}\coloneqq B_{5\times 3}=\left(\begin{array}{ccc}
+2.123 &amp; 3.212 &amp; 2.321\\
+7.675 &amp; 5.767 &amp; 7.576\\
+6.215 &amp; 5.612 &amp; 1.562\\
+4.123 &amp; 3.412 &amp; 2.341\\
+5.141 &amp; 1.514 &amp; 4.151
+\end{array}\right)_{5\times 3}
+\]</span></p>
+<p>To demonstrate the computation of the transpose of a matrix, first, we initialize a <code>const</code> instance of <code>anm::Matrix</code> by the name <code>Amat</code> as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> Matrix Amat <span class="op">{{</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    <span class="fl">2.123</span><span class="op">,</span> <span class="fl">7.675</span><span class="op">,</span> <span class="fl">6.215</span><span class="op">,</span> <span class="fl">4.123</span><span class="op">,</span> <span class="fl">5.141</span><span class="op">,</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="fl">3.212</span><span class="op">,</span> <span class="fl">5.767</span><span class="op">,</span> <span class="fl">5.612</span><span class="op">,</span> <span class="fl">3.412</span><span class="op">,</span> <span class="fl">1.514</span><span class="op">,</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    <span class="fl">2.321</span><span class="op">,</span> <span class="fl">7.576</span><span class="op">,</span> <span class="fl">1.562</span><span class="op">,</span> <span class="fl">2.341</span><span class="op">,</span> <span class="fl">4.151</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="op">},</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">5</span><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After that, we compute the transpose of the matrix <code>Amat</code> by using the <code>anm::tr</code> function and store its result into the variable <code>Amat_tr</code> as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="kw">auto</span> Amat_tr <span class="op">=</span> <span class="fu">tr</span><span class="op">(</span>Amat<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here, the <code>anm::tr</code> function only takes one parameter, that is <code>Amat</code>, it’s an instance of <code>anm::Matrix</code>, either <code>cost</code> or non-<code>cost</code>. The <code>anm::tr</code> function returns the transpose of <code>Amat</code> as an instance of <code>anm::Matrix</code>.</p>
+<p>Finally, we print <code>Amat</code> and <code>Amat_tr</code> by using the <code>anm::println</code> function.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/your-website-url\.example\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../tutorial/linear_algebra/read_write/index.html" class="pagination-link" aria-label="Read And/Or Write The Matrix's Components">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Read And/Or Write The Matrix’s Components</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../tutorial/linear_algebra/norm/index.html" class="pagination-link" aria-label="Norm Operators">
+        <span class="nav-page-text">Norm Operators</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>NO GENERATIVE AI USED<br>100% HUMAN MADE IN INDONESIA</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://www.pkaegpp.com/copyright/">Copyright</a> © 2026 <a href="https://m-rezafahlevi.github.io/mrfahlevi/">Muhammad Reza Fahlevi</a>. All rights reserved.<br> Desa Salo, Kec. Salo, Kab. Kampar, Prov. Riau, Indonesia</p>
+</div>
+    <div class="nav-footer-right">
+<p>This Pkaeg++ website is developed with <br> time, dedication, and care by using <a href="https://quarto.org/docs/websites/">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

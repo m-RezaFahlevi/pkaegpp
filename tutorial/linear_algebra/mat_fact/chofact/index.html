@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>The Cholensky Factorization – Pkaeg++</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../../">
+<link href="../../../../tutorial/linear_algebra/mat_fact/qrfact/index.html" rel="next">
+<link href="../../../../tutorial/linear_algebra/mat_fact/lufact/index.html" rel="prev">
+<link href="../../../../logo/pkaegpp_icon.png" rel="icon" type="image/png">
+<script src="../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b758ccaa5987ceb1b75504551e579abf.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../site_libs/bootstrap/bootstrap-b11836be901b344fa83b7b099b0f784d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-b04a078da49615f23c0f603952f086a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b11836be901b344fa83b7b099b0f784d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../../logo/pkaegpp_logo.png" alt="Pkaegpp logo" class="navbar-logo light-content">
+    <img src="../../../../logo/pkaegpp_logo.png" alt="Pkaegpp logo" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../../../index.html">
+    <span class="navbar-title">Pkaeg++</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../index.html"> <i class="bi bi-house" role="img">
+</i> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../installation/index.html"> <i class="bi bi-tools" role="img">
+</i> 
+<span class="menu-text">Installation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../../../tutorial/index.html" aria-current="page"> <i class="bi bi-journal-code" role="img">
+</i> 
+<span class="menu-text">Tutorial</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://sociabuzz.com/m_rezafahlevi/shop"> <i class="bi bi-cart3" role="img">
+</i> 
+<span class="menu-text">15$ Purchase Pkaeg++</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../tutorial/linear_algebra/index.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="../../../../tutorial/linear_algebra/mat_fact/index.html">Matrix Factorization</a></li><li class="breadcrumb-item"><a href="../../../../tutorial/linear_algebra/mat_fact/chofact/index.html">The Cholensky Factorization</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-center sidebar-header sidebar-header-stacked">
+      <a href="#" class="sidebar-logo-link">
+      <img src="../../../../logo/pkaegpp_logo_text.svg" alt="Pkaegpp logo sidebar" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../../../logo/pkaegpp_logo_text.svg" alt="Pkaegpp logo sidebar" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tutorial</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../tutorial/basic_things/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Basic Things</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/basic_things/hello/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hello Pkaeg++</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/basic_things/for_loop/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">for loop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/basic_things/vector/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vector</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/basic_things/range_based_iteration/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Range Based Loop</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../tutorial/sequence/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sequence</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/sequence/Seq/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Arithmetic Sequence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/sequence/Geq/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Geometric Sequence</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../tutorial/random_variable/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Random Variables</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/random_variable/Runint/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Discrete Uniform Random Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/random_variable/Runif/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Continuous Uniform Random Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/random_variable/Rnorm/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Normal (Gaussian) Random Variable</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../tutorial/vector/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vectors</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/vector/constructor/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Constructor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/vector/rw/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Read/Write A Vector’s Components</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/vector/push_back/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Add And/Or Remove Vector’s Components</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/vector/Basic_Operations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Basic Operations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/vector/Norm_Vector_Space/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Numerical Normed Vector Space</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/vector/Metric_Vector_Space/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Metric Space Of Vector Space</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/vector/inpro/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Numerical Inner Products, Orthogonality, and Projections</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/cavec/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cast A Vectors</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../tutorial/calculus/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Calculus</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/calculus/derivative/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Derivative</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/calculus/integral/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Integral</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../tutorial/Dataframe/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dataframe</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/Dataframe/construction/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Construct A Dataframe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/Dataframe/access/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Access Elements Of Dataframe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/Dataframe/insert/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Insert A New Elements Into The Dataframe</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../tutorial/io_csv/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">I/O CSV File</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/io_csv/icsv/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Input CSV File</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/io_csv/ocsv/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Output CSV File</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../tutorial/floating_point_types/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Floating Point Types</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/floating_point_types/abserr/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Absolute Error</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/floating_point_types/absrell/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Relative Error</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/floating_point_types/iseq/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Numerically Equal</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../tutorial/linear_algebra/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear Algebra</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/construction/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Construction Of A Matrix</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/read_write/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Read And/Or Write The Matrix’s Components</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/basic_operator/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Operations On Matrix</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/norm/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Norm Operators</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/distance/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Distance Operator</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/inpro/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inner Product</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/matul/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matrix Multiplication</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/det_and_inv/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Determinant And Inverse Of A Square Matrix</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../tutorial/linear_algebra/mat_fact/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matrix Factorization</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/mat_fact/lufact/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The LU-Factorization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/mat_fact/chofact/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">The Cholensky Factorization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/mat_fact/qrfact/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The QR-Factorization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/mat_fact/qrgrasch/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The QR-Factorization Via The Gramm-Schmidt Orthogonalization</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/mat_fact/houser/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The QR-Factorization Via The Householder Transformation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../../tutorial/linear_algebra/solve/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Solve A System Of Linear Equation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/solve/determined/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Determined</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/solve/non_determined/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Non-Determined</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/eigen/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Eigenvalues and Eigenvectors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/linear_algebra/sivad/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Singular Values Decompositions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../tutorial/the_references/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-method-of-cholensky-factorization" id="toc-the-method-of-cholensky-factorization" class="nav-link active" data-scroll-target="#the-method-of-cholensky-factorization">The Method Of Cholensky Factorization</a></li>
+  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example">Example</a></li>
+  <li><a href="#computation" id="toc-computation" class="nav-link" data-scroll-target="#computation">Computation</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../tutorial/linear_algebra/index.html">Linear Algebra</a></li><li class="breadcrumb-item"><a href="../../../../tutorial/linear_algebra/mat_fact/index.html">Matrix Factorization</a></li><li class="breadcrumb-item"><a href="../../../../tutorial/linear_algebra/mat_fact/chofact/index.html">The Cholensky Factorization</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">The Cholensky Factorization</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-method-of-cholensky-factorization" class="level2">
+<h2 class="anchored" data-anchor-id="the-method-of-cholensky-factorization">The Method Of Cholensky Factorization</h2>
+<p>The Cholensky factorization method factorizes a <em>symmetric positive definite</em> (SPD) matrix <span class="math inline">\(A\in\mathscr{M}_{n}\left(\mathbb{R}\right)\)</span> where its diagonal components are greater than zero, into</p>
+<p><span class="math display">\[
+\begin{align}
+A&amp;= LL^{\top}\\
+\textrm{s.t., } &amp; L,L^{\top}\in\mathscr{M}_{n}\left(\mathbb{R}\right)\\
+    &amp; \textrm{where }L=\left(l_{ij}\right)\\
+    &amp; \quad\textrm{s.t., }l_{ij}=\begin{cases}
+l_{ij} &amp; \textrm{if }i\geq j\\
+0 &amp; \textrm{otherwise}
+\end{cases}
+\end{align}
+\]</span></p>
+<p>Let <span class="math inline">\(A^{\top}\)</span> be the transpose of a square matrix <span class="math inline">\(A=\left(a_{ij}\right)\)</span>, then</p>
+<p><span class="math display">\[
+A=\textrm{symmetric}\,.\Leftrightarrow.\,A^{\top}=A
+\]</span></p>
+<p>and let <span class="math inline">\(\left\langle\cdot,\cdot\right\rangle\colon\mathbb{R}^{n}\times\mathbb{R}^{n}\to\mathbb{R}\)</span> be the inner product operator for the <span class="math inline">\(\left(\mathbb{R}^n,+,\cdot\right)\)</span>-vector space, then</p>
+<p><span class="math display">\[
+A=\textrm{positive definite}\,.\Leftrightarrow.\,\forall\vec{x}\in\mathbb{R}^{n}\setminus\left\{\vec{0}\right\}\left\langle x,Ax\right\rangle&gt;0
+\]</span></p>
+<p>Therefore, <span class="math inline">\(A\)</span> is symmetric positive definite if and only if we have that <span class="math inline">\(A^{\top}=A\)</span> and <span class="math inline">\(\forall\vec{x}\in\mathbb{R}^{n}\setminus\left\{\vec{0}\right\}\left\langle x,Ax\right\rangle&gt;0\)</span>.</p>
+<p>If <span class="math inline">\(A\in\mathscr{M}_{n}\left(\mathbb{R}\right)\)</span> s.t., <span class="math inline">\(A\)</span> is an SPD matrix, then the Cholensky factorization method factorizes this SPD matrix <span class="math inline">\(A\)</span> into <span class="math inline">\(A=LL^{\top}\)</span> s.t., <span class="math inline">\(L\)</span> is a lower left triangle matrix (l.t.m). Thus, the result of Cholensky factorization will look something like this.</p>
+<p><span class="math display">\[
+\begin{align}
+\left(\begin{array}{cccc}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n}\\
+a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n}\\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots\\
+a_{n1} &amp; a_{n2} &amp; \cdots &amp; a_{nn}
+\end{array}\right)  &amp;=\left(\begin{array}{cccc}
+l_{11} &amp; 0 &amp; \cdots &amp; 0\\
+l_{21} &amp; l_{22} &amp; \cdots &amp; 0\\
+\vdots &amp; \vdots &amp; \ddots &amp; 0\\
+l_{n1} &amp; l_{n2} &amp; \cdots &amp; l_{nn}
+\end{array}\right)\left(\begin{array}{cccc}
+l_{11} &amp; l_{12} &amp; \cdots &amp; l_{1n}\\
+0 &amp; l_{22} &amp; \cdots &amp; l_{2n}\\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots\\
+0 &amp; 0 &amp; \cdots &amp; l_{nn}
+\end{array}\right)\\
+    &amp;=\left(\begin{array}{cccc}
+l_{11} &amp; 0 &amp; \cdots &amp; 0\\
+l_{21} &amp; l_{22} &amp; \cdots &amp; 0\\
+\vdots &amp; \vdots &amp; \ddots &amp; 0\\
+l_{n1} &amp; l_{n2} &amp; \cdots &amp; l_{nn}
+\end{array}\right)\left(\begin{array}{cccc}
+l_{11} &amp; 0 &amp; \cdots &amp; 0\\
+l_{21} &amp; l_{22} &amp; \cdots &amp; 0\\
+\vdots &amp; \vdots &amp; \ddots &amp; 0\\
+l_{n1} &amp; l_{n2} &amp; \cdots &amp; l_{nn}
+\end{array}\right)^{\top}
+\end{align}
+\]</span></p>
+<p>The following example should give you the main notion of how to find this matrix <span class="math inline">\(L\)</span> out of a given SPD matrix <span class="math inline">\(A\)</span> so that <span class="math inline">\(A=LL^{\top}\)</span>.</p>
+</section>
+<section id="example" class="level2">
+<h2 class="anchored" data-anchor-id="example">Example</h2>
+<p>As an example, suppose that we want to factorize the following SPD matrix <span class="math inline">\(A\in\mathscr{M}_{5}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+A=\left(\begin{array}{ccccc}
+16 &amp; 8 &amp; 8 &amp; 4 &amp; 12\\
+8 &amp; 5 &amp; 5 &amp; 4 &amp; 7\\
+8 &amp; 5 &amp; 86 &amp; 13 &amp; 34\\
+4 &amp; 4 &amp; 13 &amp; 22 &amp; 16\\
+12 &amp; 7 &amp; 34 &amp; 16 &amp; 104
+\end{array}\right)
+\]</span></p>
+<p>The following is the proccess of factoring the SPD matrix <span class="math inline">\(A\)</span> by using the Cholensky factorization method</p>
+<p><span class="math inline">\(\textit{1}^{\textit{st}}-\textit{step}.\)</span> From the components of matrix <span class="math inline">\(A\)</span>, observe the components at the first column, and then take</p>
+<p><span class="math display">\[\vec{l}_1=\left(\sqrt{16}\right)^{-1}\left(16,8,8,4,12\right)^{\top}=\left(4,2,2,1,3\right)^{\top}\]</span></p>
+<p>so we have that <span class="math inline">\(\vec{l}_{1}\vec{l}^{\top}_{1}\in\mathscr{M}_{5}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+\vec{l}_{1}\vec{l}_{1}^{\top}\coloneqq\left(\begin{array}{c}
+4\\
+2\\
+2\\
+1\\
+3
+\end{array}\right)\left(\begin{array}{ccccc}
+4 &amp; 2 &amp; 2 &amp; 1 &amp; 3\end{array}\right)=\left(\begin{array}{ccccc}
+16 &amp; 8 &amp; 8 &amp; 4 &amp; 12\\
+8 &amp; 4 &amp; 4 &amp; 2 &amp; 6\\
+8 &amp; 4 &amp; 4 &amp; 2 &amp; 6\\
+4 &amp; 2 &amp; 2 &amp; 1 &amp; 3\\
+12 &amp; 6 &amp; 6 &amp; 3 &amp; 9
+\end{array}\right)
+\]</span></p>
+<p>Hence</p>
+<p><span class="math display">\[
+\begin{align}
+A-\vec{l}_{1}\vec{l}_{1}^{\top} &amp;=\left(\begin{array}{ccccc}
+16 &amp; 8 &amp; 8 &amp; 4 &amp; 12\\
+8 &amp; 5 &amp; 5 &amp; 4 &amp; 7\\
+8 &amp; 5 &amp; 86 &amp; 13 &amp; 34\\
+4 &amp; 4 &amp; 13 &amp; 22 &amp; 16\\
+12 &amp; 7 &amp; 34 &amp; 16 &amp; 104
+\end{array}\right)-\left(\begin{array}{ccccc}
+16 &amp; 8 &amp; 8 &amp; 4 &amp; 12\\
+8 &amp; 4 &amp; 4 &amp; 2 &amp; 6\\
+8 &amp; 4 &amp; 4 &amp; 2 &amp; 6\\
+4 &amp; 2 &amp; 2 &amp; 1 &amp; 3\\
+12 &amp; 6 &amp; 6 &amp; 3 &amp; 9
+\end{array}\right)\\
+    &amp;=\left(\begin{array}{ccccc}
+0 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\
+0 &amp; 1 &amp; 1 &amp; 2 &amp; 1\\
+0 &amp; 1 &amp; 82 &amp; 11 &amp; 28\\
+0 &amp; 2 &amp; 11 &amp; 21 &amp; 13\\
+0 &amp; 1 &amp; 28 &amp; 13 &amp; 95
+\end{array}\right)
+\end{align}
+\]</span></p>
+<p>Finally, let <span class="math inline">\(A_{2}\in\mathscr{M}_{4}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+\begin{align}
+A_{2}   &amp;\coloneqq\textrm{minor}\left(A-\vec{l}_{1}\vec{l}^{\top}_{1};1,1\right)\\
+    &amp;=\left(\begin{array}{ccccc}
+\xcancel{0} &amp; \xcancel{0} &amp; \xcancel{0} &amp; \xcancel{0} &amp; \xcancel{0}\\
+\xcancel{0} &amp; 1 &amp; 1 &amp; 2 &amp; 1\\
+\xcancel{0} &amp; 1 &amp; 82 &amp; 11 &amp; 28\\
+\xcancel{0} &amp; 2 &amp; 11 &amp; 21 &amp; 13\\
+\xcancel{0} &amp; 1 &amp; 28 &amp; 13 &amp; 95
+\end{array}\right)\\
+A_{2}   &amp;=\left(\begin{array}{cccc}
+1 &amp; 1 &amp; 2 &amp; 1\\
+1 &amp; 82 &amp; 11 &amp; 28\\
+2 &amp; 11 &amp; 21 &amp; 13\\
+1 &amp; 28 &amp; 13 &amp; 95
+\end{array}\right)
+\end{align}
+\]</span></p>
+<p>Thereby, our <span class="math inline">\(\textit{1}^{\textit{st}}-\textit{step}\)</span> is done.</p>
+<p><span class="math inline">\(\textit{2}^{\textit{nd}}-\textit{step}\)</span> From the components of the matrix <span class="math inline">\(A_{2}\)</span>, observe the components at the first column, and then take</p>
+<p><span class="math display">\[
+\vec{l}_{2}=\left(\sqrt{1}\right)^{-1}\left(1,1,2,1\right)=\left(1,1,2,1\right)^{\top}
+\]</span></p>
+<p>So we should have that <span class="math inline">\(\vec{l}_2\vec{l}^{\top}_2\in\mathscr{M}_{4}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+\vec{l}_{2}\vec{l}_{2}^{\top}\coloneqq\left(\begin{array}{c}
+1\\
+1\\
+2\\
+1
+\end{array}\right)\left(\begin{array}{cccc}
+1 &amp; 1 &amp; 2 &amp; 1\end{array}\right)=\left(\begin{array}{cccc}
+1 &amp; 1 &amp; 2 &amp; 1\\
+1 &amp; 1 &amp; 2 &amp; 1\\
+2 &amp; 2 &amp; 4 &amp; 2\\
+1 &amp; 1 &amp; 2 &amp; 1
+\end{array}\right)
+\]</span></p>
+<p>Hence</p>
+<p><span class="math display">\[
+\begin{align}
+A_{2}-\vec{l}_{2}\vec{l}_{2}^{\top} &amp;\coloneqq\left(\begin{array}{cccc}
+1 &amp; 1 &amp; 2 &amp; 1\\
+1 &amp; 82 &amp; 11 &amp; 28\\
+2 &amp; 11 &amp; 21 &amp; 13\\
+1 &amp; 28 &amp; 13 &amp; 95
+\end{array}\right)-\left(\begin{array}{cccc}
+1 &amp; 1 &amp; 2 &amp; 1\\
+1 &amp; 1 &amp; 2 &amp; 1\\
+2 &amp; 2 &amp; 4 &amp; 2\\
+1 &amp; 1 &amp; 2 &amp; 1
+\end{array}\right)\\
+    &amp;=\left(\begin{array}{cccc}
+0 &amp; 0 &amp; 0 &amp; 0\\
+0 &amp; 81 &amp; 9 &amp; 27\\
+0 &amp; 9 &amp; 17 &amp; 11\\
+0 &amp; 27 &amp; 11 &amp; 94
+\end{array}\right)
+\end{align}
+\]</span></p>
+<p>Finally, let <span class="math inline">\(A_{3}\in\mathscr{M}_{3}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+\begin{align}
+A_{3}   &amp;\coloneqq\textrm{minor}\left(A_{2}-\vec{l}_{2}\vec{l}_{2}^{\top};1,1\right)\\
+    &amp;=\left(\begin{array}{cccc}
+\xcancel{0} &amp; \xcancel{0} &amp; \xcancel{0} &amp; \xcancel{0}\\
+\xcancel{0} &amp; 81 &amp; 9 &amp; 27\\
+\xcancel{0} &amp; 9 &amp; 17 &amp; 11\\
+\xcancel{0} &amp; 27 &amp; 11 &amp; 94
+\end{array}\right)\\
+A_{3}   &amp;=\left(\begin{array}{ccc}
+81 &amp; 9 &amp; 27\\
+9 &amp; 17 &amp; 11\\
+27 &amp; 11 &amp; 94
+\end{array}\right)
+\end{align}
+\]</span></p>
+<p>Thereby, our <span class="math inline">\(\textit{2}^{\textit{nd}}-\textit{step}\)</span> is done.</p>
+<p><span class="math inline">\(\textit{3}^{\textit{rd}}-\textit{step.}\)</span> From the components of the matrix <span class="math inline">\(A_3\)</span>, observe the components of the first column of <span class="math inline">\(A_3\)</span>, and then take</p>
+<p><span class="math display">\[
+\vec{l}_{3}=\left(\sqrt{81}\right)^{-1}\left(81,9,27\right)^{\top}=\left(9,1,3\right)^{\top}
+\]</span></p>
+<p>So we should have that <span class="math inline">\(\vec{l}_{3}\vec{l}^{\top}_{3}\in\mathscr{M}_{3}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+\vec{l}_{3}\vec{l}_{3}^{\top}\coloneqq\left(\begin{array}{c}
+9\\
+1\\
+3
+\end{array}\right)\left(\begin{array}{ccc}
+9 &amp; 1 &amp; 3\end{array}\right)=\left(\begin{array}{ccc}
+81 &amp; 9 &amp; 27\\
+9 &amp; 1 &amp; 3\\
+27 &amp; 3 &amp; 9
+\end{array}\right)
+\]</span></p>
+<p>Hence</p>
+<p><span class="math display">\[
+\begin{align}
+A_{3}-\vec{l}_{3}\vec{l}_{3}^{\top} &amp;\coloneqq\left(\begin{array}{ccc}
+81 &amp; 9 &amp; 27\\
+9 &amp; 17 &amp; 11\\
+27 &amp; 11 &amp; 94
+\end{array}\right)-\left(\begin{array}{ccc}
+81 &amp; 9 &amp; 27\\
+9 &amp; 1 &amp; 3\\
+27 &amp; 3 &amp; 9
+\end{array}\right)\\
+    &amp;=\left(\begin{array}{ccc}
+0 &amp; 0 &amp; 0\\
+0 &amp; 16 &amp; 8\\
+0 &amp; 8 &amp; 85
+\end{array}\right)
+\end{align}
+\]</span></p>
+<p>Finally, let <span class="math inline">\(A_{4}\in\mathscr{M}_{2}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+\begin{align}
+A_{4}   &amp;\coloneqq\textrm{minor}\left(A_{3}-\vec{l}_{3}\vec{l}_{3}^{\top};1,1\right)\\
+    &amp;=\left(\begin{array}{ccc}
+\xcancel{0} &amp; \xcancel{0} &amp; \xcancel{0}\\
+\xcancel{0} &amp; 16 &amp; 8\\
+\xcancel{0} &amp; 8 &amp; 85
+\end{array}\right)\\
+A_{4}   &amp;=\left(\begin{array}{cc}
+16 &amp; 8\\
+8 &amp; 85
+\end{array}\right)
+\end{align}
+\]</span></p>
+<p>Thereby, our <span class="math inline">\(\textit{3}^{\textit{rd}}-\textit{step}\)</span> is done.</p>
+<p><span class="math inline">\(\textit{4}^{\textit{th}}-\textit{step}\)</span>. From the components of the matrix <span class="math inline">\(A_{3}\)</span>, observe the components of the first column of <span class="math inline">\(A_{3}\)</span>, and then take</p>
+<p><span class="math display">\[
+\vec{l}_4\coloneqq\left(\sqrt{16}\right)^{-1}\left(16,8\right)^{\top}=\left(4,2\right)^{\top}
+\]</span></p>
+<p>So we should have that <span class="math inline">\(\vec{l}_{4}\vec{l}^{\top}_{4}\in\mathscr{M}_{2}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+\vec{l_{4}}\vec{l}_{4}^{\top}\coloneqq\left(\begin{array}{c}
+4\\
+2
+\end{array}\right)\left(\begin{array}{cc}
+4 &amp; 2\end{array}\right)=\left(\begin{array}{cc}
+16 &amp; 8\\
+8 &amp; 4
+\end{array}\right)
+\]</span></p>
+<p>Hence</p>
+<p><span class="math display">\[
+\begin{align}
+A_{4}-\vec{l}_{4}\vec{l}_{4}^{\top} &amp;\coloneqq\left(\begin{array}{cc}
+16 &amp; 8\\
+8 &amp; 85
+\end{array}\right)-\left(\begin{array}{cc}
+16 &amp; 8\\
+8 &amp; 4
+\end{array}\right)\\
+    &amp;=\left(\begin{array}{cc}
+0 &amp; 0\\
+0 &amp; 81
+\end{array}\right)
+\end{align}
+\]</span></p>
+<p>Finally, let <span class="math inline">\(A_5\in\mathbb{R}\)</span> s.t.,</p>
+<p><span class="math display">\[
+\begin{align}
+A_{5}   &amp;\coloneqq\textrm{minor}\left(A_{4}-\vec{l}_{4}\vec{l}_{4}^{\top};1,1\right)\\
+    &amp;=\left(\begin{array}{cc}
+\xcancel{0} &amp; \xcancel{0}\\
+\xcancel{0} &amp; 81
+\end{array}\right)\\
+A_{5}   &amp;=81
+\end{align}
+\]</span></p>
+<p>Thereby, our <span class="math inline">\(\textit{4}^{\textit{th}}-\textit{step}\)</span> is done.</p>
+<p><span class="math inline">\(\textit{5}^{\textit{th}}-\textit{step}\)</span>. From the value of <span class="math inline">\(A_5\)</span>, observe that for <span class="math inline">\(A_5=81\)</span>, take <span class="math inline">\(l_5=\left(\sqrt{81}\right)^{-1}81=9\)</span>. Thereby, our <span class="math inline">\(\textit{5}^{\textit{th}}-\textit{step}\)</span> is done.</p>
+<p><span class="math inline">\(\textit{6}^{\textit{th}}-\textit{step}\)</span>. By gathering the obtained vectors altogether, from <span class="math inline">\(\vec{l}_1,\vec{l}_2,\vec{l}_3,\vec{l}_4,\vec{l}_5\)</span>, we have obtained the matrix <span class="math inline">\(L\in\mathscr{M}_{5}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+L=\left(\begin{array}{ccccc}
+\big\uparrow &amp; \big\uparrow &amp; \big\uparrow &amp; \big\uparrow &amp; \big\uparrow\\
+\vec{l}_{1} &amp; \vec{l_{2}} &amp; \vec{l}_{3} &amp; \vec{l}_{4} &amp; \vec{l}_{5}\\
+\big\downarrow &amp; \big\downarrow &amp; \big\downarrow &amp; \big\downarrow &amp; \big\downarrow
+\end{array}\right)=\left(\begin{array}{ccccc}
+4 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\
+2 &amp; 1 &amp; 0 &amp; 0 &amp; 0\\
+2 &amp; 1 &amp; 9 &amp; 0 &amp; 0\\
+1 &amp; 2 &amp; 1 &amp; 4 &amp; 0\\
+3 &amp; 1 &amp; 3 &amp; 2 &amp; 9
+\end{array}\right)
+\]</span></p>
+<p>Therefore, the Cholensky-factorization method factorizes the SPD matrix <span class="math inline">\(A\in\mathscr{M}_{5}\left(\mathbb{R}\right)\)</span> into <span class="math inline">\(A=LL^{\top}\)</span> s.t.,</p>
+<p><span class="math display">\[
+\left(\begin{array}{ccccc}
+16 &amp; 8 &amp; 8 &amp; 4 &amp; 12\\
+8 &amp; 5 &amp; 5 &amp; 4 &amp; 7\\
+8 &amp; 5 &amp; 86 &amp; 13 &amp; 34\\
+4 &amp; 4 &amp; 13 &amp; 22 &amp; 16\\
+12 &amp; 7 &amp; 34 &amp; 16 &amp; 104
+\end{array}\right)=\left(\begin{array}{ccccc}
+4 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\
+2 &amp; 1 &amp; 0 &amp; 0 &amp; 0\\
+2 &amp; 1 &amp; 9 &amp; 0 &amp; 0\\
+1 &amp; 2 &amp; 1 &amp; 4 &amp; 0\\
+3 &amp; 1 &amp; 3 &amp; 2 &amp; 9
+\end{array}\right)\left(\begin{array}{ccccc}
+4 &amp; 0 &amp; 0 &amp; 0 &amp; 0\\
+2 &amp; 1 &amp; 0 &amp; 0 &amp; 0\\
+2 &amp; 1 &amp; 9 &amp; 0 &amp; 0\\
+1 &amp; 2 &amp; 1 &amp; 4 &amp; 0\\
+3 &amp; 1 &amp; 3 &amp; 2 &amp; 9
+\end{array}\right)^{\top}
+\]</span></p>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you follow and understand these steps, then you should know when or what kind of situation where the Cholensky-factorization fails (Observe on how do we get the vector <span class="math inline">\(\vec{l}\)</span> for each steps).</p>
+<p>Observe that for each steps, we computed the vector <span class="math inline">\(\vec{l}\)</span> out of the first column of the matrix as follows,</p>
+<p><span class="math display">\[
+\vec{l}\coloneqq\left(\sqrt{t}\right)^{-1}\left(\cdots\textrm{the components}\cdots\right)^{\top}
+\]</span></p>
+<p>If somehow we find that <span class="math inline">\(t&lt;0\)</span>, then we have that <span class="math inline">\(\left(\sqrt{t}\right)^{-1}\notin\mathbb{R}\)</span>, so that’s make the Cholensky-factorization fails to factorize the SPD matrix <span class="math inline">\(A\in\mathscr{M}_{n}\left(\mathbb{R}\right)\)</span>. And if somehow we find that <span class="math inline">\(t=0\)</span>, then we have that <span class="math inline">\(\left(\sqrt{t}\right)^{-1}\)</span> is undefined, and we fails to factorize the SPD matrix <span class="math inline">\(A\in\mathscr{M}_{n}\left(\mathbb{R}\right)\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="computation" class="level2">
+<h2 class="anchored" data-anchor-id="computation">Computation</h2>
+<p>Here is the computation of the Cholensky-factorization of the SPD matrix by using the <code>anm::chofact</code> function, and the computation of the Cholensky-compact form by using the <code>anm::chopact</code> function.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1"></a><span class="pp">#include </span><span class="im">&lt;paket/Matrix.hpp&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2"></a><span class="pp">#include </span><span class="im">&lt;paket/println.hpp&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3"></a><span class="kw">using</span> <span class="kw">namespace</span> anm<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4"></a></span>
+<span id="cb1-5"><a href="#cb1-5"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-6"><a href="#cb1-6"></a>    <span class="at">const</span> <span class="kw">auto</span> Amat <span class="op">=</span> symat<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;({</span></span>
+<span id="cb1-7"><a href="#cb1-7"></a>        <span class="fl">16.0</span><span class="op">,</span></span>
+<span id="cb1-8"><a href="#cb1-8"></a>        <span class="fl">8.0</span><span class="op">,</span> <span class="fl">5.0</span><span class="op">,</span></span>
+<span id="cb1-9"><a href="#cb1-9"></a>        <span class="fl">8.0</span><span class="op">,</span> <span class="fl">5.0</span><span class="op">,</span> <span class="fl">86.0</span><span class="op">,</span></span>
+<span id="cb1-10"><a href="#cb1-10"></a>        <span class="fl">4.0</span><span class="op">,</span> <span class="fl">4.0</span><span class="op">,</span> <span class="fl">13.0</span><span class="op">,</span> <span class="fl">22.0</span><span class="op">,</span></span>
+<span id="cb1-11"><a href="#cb1-11"></a>        <span class="fl">12.0</span><span class="op">,</span> <span class="fl">7.0</span><span class="op">,</span> <span class="fl">34.0</span><span class="op">,</span> <span class="fl">16.0</span><span class="op">,</span> <span class="fl">104.0</span></span>
+<span id="cb1-12"><a href="#cb1-12"></a>    <span class="op">},</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">5</span><span class="op">);</span></span>
+<span id="cb1-13"><a href="#cb1-13"></a>    <span class="at">const</span> <span class="kw">auto</span> Amat_cho <span class="op">=</span> chofact<span class="op">(</span>Amat<span class="op">);</span></span>
+<span id="cb1-14"><a href="#cb1-14"></a>    <span class="at">const</span> <span class="kw">auto</span> ltm <span class="op">=</span> Amat_cho<span class="op">.</span>first<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15"></a>    <span class="at">const</span> <span class="kw">auto</span> utm <span class="op">=</span> Amat_cho<span class="op">.</span>second<span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16"></a>    <span class="at">const</span> <span class="kw">auto</span> Amat_pact <span class="op">=</span> chopact<span class="op">(</span>Amat<span class="op">);</span></span>
+<span id="cb1-17"><a href="#cb1-17"></a>    println<span class="op">(</span><span class="st">"The symetric matrix A"</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb1-18"><a href="#cb1-18"></a>    println<span class="op">(</span><span class="st">"The L matrix"</span><span class="op">,</span> ltm<span class="op">,</span> <span class="st">"The L transpose matrix"</span><span class="op">,</span> utm<span class="op">);</span></span>
+<span id="cb1-19"><a href="#cb1-19"></a>    println<span class="op">(</span><span class="st">"The Cholensky-compact form"</span><span class="op">,</span> Amat_pact<span class="op">);</span></span>
+<span id="cb1-20"><a href="#cb1-20"></a>    println<span class="op">(</span><span class="st">"A - L*Lt"</span><span class="op">,</span> Amat <span class="op">-</span> ltm <span class="op">*</span> utm<span class="op">);</span></span>
+<span id="cb1-21"><a href="#cb1-21"></a></span>
+<span id="cb1-22"><a href="#cb1-22"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-23"><a href="#cb1-23"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Output</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Valgrind Output</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<pre><code>The symetric matrix A
+      1   2   3   4   5 
+  ┌                     ┐
+1 │  16   8   8   4  12 │
+2 │   8   5   5   4   7 │
+3 │   8   5  86  13  34 │
+4 │   4   4  13  22  16 │
+5 │  12   7  34  16 104 │
+  └                     ┘
+
+The L matrix
+    1 2 3 4 5 
+  ┌           ┐
+1 │ 4 0 0 0 0 │
+2 │ 2 1 0 0 0 │
+3 │ 2 1 9 0 0 │
+4 │ 1 2 1 4 0 │
+5 │ 3 1 3 2 9 │
+  └           ┘
+The L transpose matrix
+    1 2 3 4 5 
+  ┌           ┐
+1 │ 4 2 2 1 3 │
+2 │ 0 1 1 2 1 │
+3 │ 0 0 9 1 3 │
+4 │ 0 0 0 4 2 │
+5 │ 0 0 0 0 9 │
+  └           ┘
+
+The Cholensky-compact form
+    1 2 3 4 5 
+  ┌           ┐
+1 │ 4 2 2 1 3 │
+2 │ 2 1 1 2 1 │
+3 │ 2 1 9 1 3 │
+4 │ 1 2 1 4 2 │
+5 │ 3 1 3 2 9 │
+  └           ┘
+
+A - L*Lt
+              1           2           3           4           5 
+  ┌                                                             ┐
+1 │           0           0           0           0           0 │
+2 │           0           0           0           0 8.88178e-16 │
+3 │           0           0           0           0           0 │
+4 │           0           0           0           0           0 │
+5 │           0 8.88178e-16           0           0           0 │
+  └                                                             ┘
+
+</code></pre>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<pre><code>==6766== Memcheck, a memory error detector
+==6766== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==6766== Using Valgrind-3.25.1 and LibVEX; rerun with -h for copyright info
+==6766== Command: ./build/tutorial/linear_algebra/mat_fact/chofact/src_code/prog1/_prog1_matchofact
+==6766== 
+The symetric matrix A
+      1   2   3   4   5 
+  ┌                     ┐
+1 │  16   8   8   4  12 │
+2 │   8   5   5   4   7 │
+3 │   8   5  86  13  34 │
+4 │   4   4  13  22  16 │
+5 │  12   7  34  16 104 │
+  └                     ┘
+
+The L matrix
+    1 2 3 4 5 
+  ┌           ┐
+1 │ 4 0 0 0 0 │
+2 │ 2 1 0 0 0 │
+3 │ 2 1 9 0 0 │
+4 │ 1 2 1 4 0 │
+5 │ 3 1 3 2 9 │
+  └           ┘
+The L transpose matrix
+    1 2 3 4 5 
+  ┌           ┐
+1 │ 4 2 2 1 3 │
+2 │ 0 1 1 2 1 │
+3 │ 0 0 9 1 3 │
+4 │ 0 0 0 4 2 │
+5 │ 0 0 0 0 9 │
+  └           ┘
+
+The Cholensky-compact form
+    1 2 3 4 5 
+  ┌           ┐
+1 │ 4 2 2 1 3 │
+2 │ 2 1 1 2 1 │
+3 │ 2 1 9 1 3 │
+4 │ 1 2 1 4 2 │
+5 │ 3 1 3 2 9 │
+  └           ┘
+
+A - L*Lt
+              1           2           3           4           5 
+  ┌                                                             ┐
+1 │           0           0           0           0           0 │
+2 │           0           0           0           0 8.88178e-16 │
+3 │           0           0           0           0           0 │
+4 │           0           0           0           0           0 │
+5 │           0 8.88178e-16           0           0           0 │
+  └                                                             ┘
+
+==6766== 
+==6766== HEAP SUMMARY:
+==6766==     in use at exit: 0 bytes in 0 blocks
+==6766==   total heap usage: 426 allocs, 426 frees, 102,368 bytes allocated
+==6766== 
+==6766== All heap blocks were freed -- no leaks are possible
+==6766== 
+==6766== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+
+</code></pre>
+</div>
+</div>
+</div>
+<p>In this program, we want to demonstrate the Cholensky-factorization of the SPD matrix <span class="math inline">\(A\in\mathscr{M}_{5}\left(\mathbb{R}\right)\)</span> s.t.,</p>
+<p><span class="math display">\[
+A=\left(\begin{array}{ccccc}
+16 &amp; 8 &amp; 8 &amp; 4 &amp; 12\\
+8 &amp; 5 &amp; 5 &amp; 4 &amp; 7\\
+8 &amp; 5 &amp; 86 &amp; 13 &amp; 34\\
+4 &amp; 4 &amp; 13 &amp; 22 &amp; 16\\
+12 &amp; 7 &amp; 34 &amp; 16 &amp; 104
+\end{array}\right)
+\]</span></p>
+<p>And the Cholensky-compact form of the SPD matrix <span class="math inline">\(A\)</span>, after that we want to compute the residue of <span class="math inline">\(A\)</span> and <span class="math inline">\(LL^{\top}\)</span> to verify either <span class="math inline">\(LL^\top=A\)</span> or not.</p>
+<p>To do this, first, we initialize a const instance of <code>anm::Matrix</code> by using the copy constructor by the name <code>Amat</code>, to copy a returned instance of <code>anm::Matrix</code> by the <code>anm::symat</code> function as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="kw">auto</span> Amat <span class="op">=</span> symat<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;({</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="fl">16.0</span><span class="op">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="fl">8.0</span><span class="op">,</span> <span class="fl">5.0</span><span class="op">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fl">8.0</span><span class="op">,</span> <span class="fl">5.0</span><span class="op">,</span> <span class="fl">86.0</span><span class="op">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fl">4.0</span><span class="op">,</span> <span class="fl">4.0</span><span class="op">,</span> <span class="fl">13.0</span><span class="op">,</span> <span class="fl">22.0</span><span class="op">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fl">12.0</span><span class="op">,</span> <span class="fl">7.0</span><span class="op">,</span> <span class="fl">34.0</span><span class="op">,</span> <span class="fl">16.0</span><span class="op">,</span> <span class="fl">104.0</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="op">},</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">5</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here, the <code>anm::symat&lt;Floating_Point_Tp&gt;</code> is a function to construct a symmetric matrix as an instance of <code>anm::Matrix&lt;Floating_Point_Tp&gt;</code> where <code>Floating_Point_Tp</code> is a types to represent a floating point (i.e., <code>float</code>, <code>double</code>, or <code>long double</code>). This function has the following syntax. Because for a symmetric matrix <span class="math inline">\(A=\left(a_{ij}\right)\)</span>, we have that <span class="math inline">\(a_{ij}=a_{ji}\)</span>, then we only need to give what’s the lower left triangle components of the symmetric matrix <span class="math inline">\(A\)</span>. In this case, we want to construct a <code>5</code>x<code>5</code>-symmetric matrix where its components are the values of <code>double</code>.</p>
+<p>After that, we compute immidietly the Cholensky-factorization of the matrix <code>Amat</code> by using the <code>anm::chofact</code> function as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="kw">auto</span> Amat_cho <span class="op">=</span> chofact<span class="op">(</span>Amat<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here, the <code>anm::chofact</code> function takes only one parameter, and that is <code>Amat</code>, which is an instance of <code>anm::Matrix&lt;T&gt;</code> where <code>T</code> is a type. If <code>T</code> is a <code>Floating_Point_Tp</code>, then <code>anm::chofact</code> returns the factors of <code>Amat</code>, as a pair of an instances of <code>anm::Matrix&lt;T&gt;</code>, that is,</p>
+<p><code>std::pair&lt;anm::Matrix&lt;T&gt;, anm::Matrix&lt;T&gt;&gt;</code></p>
+<p>If <code>T</code> is not a <code>Floating_Point_Tp</code>, then <code>anm::chofact</code> returns the factors of <code>Amat</code>, as a pair of an instance of <code>anm::Matrix&lt;double&gt;</code>, that is</p>
+<p><code>std::pair&lt;anm::Matrix&lt;double&gt;, anm::Matrix&lt;double&gt;&gt;</code></p>
+<p>In order to access the first component of the pair, we use the following syntax, <code>Amat_cho.first</code>, and the access the second component of the pair, we use the following syntax, <code>Amat_cho.second</code>. If we want to remember which one is the <code>Ltm</code> (the matrix <span class="math inline">\(L\)</span>) and which one is <code>Ltm_t</code> (the matrix <span class="math inline">\(L^\top\)</span>), then just remember that Cholensky-factorization factorizes an SPD matrix <span class="math inline">\(A\)</span> into</p>
+<p><span class="math display">\[
+\begin{array}{ccc}
+A= &amp; L &amp; L^{\top}\\
+&amp; \big\downarrow &amp; \big\downarrow\\
+&amp; \textit{first} &amp; \textit{second}
+\end{array}
+\]</span></p>
+<p>By remembering this, we should remember that indeed <code>Amat_cho.first</code> is the <code>Ltm</code> matrix and <code>Amat_cho.second</code> is the <code>Ltm_t</code> matrix.</p>
+<p>After that, we store the factors of <code>Amat</code> as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="kw">auto</span> ltm <span class="op">=</span> Amat_cho<span class="op">.</span>first<span class="op">;</span> <span class="co">// store the Ltm matrix into ltm</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="kw">auto</span> utm <span class="op">=</span> Amat_cho<span class="op">.</span>second<span class="op">;</span> <span class="co">// store the Ltm_t matrix into utm</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Next, we compute the Cholensky-compact form of <code>Amat</code> by using the <code>anm::chopact</code> function as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="kw">auto</span> Amat_pact <span class="op">=</span> chopact<span class="op">(</span>Amat<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Here, the <code>anm::chopact(Amat)</code> function takes only one parameter, and that is <code>Amat</code>, which is an instance of <code>anm::Matrix&lt;Floating_Point_Tp&gt;</code>, where <code>Floating_Point_Tp</code> is a types to represent a floating point (i.e., <code>float</code>, <code>double</code>, and <code>long double</code>). The <code>anm::chopact(Amat)</code> returns the Cholensky-compact form of <code>Amat</code> matrix as an instance of <code>anm::Matrix&lt;Floating_Point_Tp&gt;</code> too.</p>
+<p>Once we have computed the Cholensky-factorization and the Cholensky-compact form of <code>Amat</code>, we print the symmetric matrix <code>Amat</code> and its Cholensky-factorization by using the <code>anm::println</code> function as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span><span class="st">"The symetric matrix A"</span><span class="op">,</span> Amat<span class="op">);</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span><span class="st">"The L matrix"</span><span class="op">,</span> ltm<span class="op">,</span> <span class="st">"The L transpose matrix"</span><span class="op">,</span> utm<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Next, we print the Cholensky-compact form of <code>Amat</code> as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span><span class="st">"The Cholensky-compact form"</span><span class="op">,</span> Amat_pact<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Finally, we print the residue of <code>Amat</code> and <code>ltm*utm</code> immidietly as the function’s argument of <code>anm::println</code> function as follows,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode cpp code-overflow-scroll code-with-copy"><code class="sourceCode cpp"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span><span class="st">"A - L*Lt"</span><span class="op">,</span> Amat <span class="op">-</span> ltm <span class="op">*</span> utm<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>And as we can see it from the output, we have that <code>Amat - ltm*utm</code> yield a null matrix, which it’s indicate that’s indeed, we have that <code>Amat==ltm*utm</code> (for the value of absolute error <span class="math inline">\(\varepsilon\leq10^{-7}\)</span>).</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/your-website-url\.example\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../../tutorial/linear_algebra/mat_fact/lufact/index.html" class="pagination-link" aria-label="The LU-Factorization">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">The LU-Factorization</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../../tutorial/linear_algebra/mat_fact/qrfact/index.html" class="pagination-link" aria-label="The QR-Factorization">
+        <span class="nav-page-text">The QR-Factorization</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>NO GENERATIVE AI USED<br>100% HUMAN MADE IN INDONESIA</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="https://www.pkaegpp.com/copyright/">Copyright</a> © 2026 <a href="https://m-rezafahlevi.github.io/mrfahlevi/">Muhammad Reza Fahlevi</a>. All rights reserved.<br> Desa Salo, Kec. Salo, Kab. Kampar, Prov. Riau, Indonesia</p>
+</div>
+    <div class="nav-footer-right">
+<p>This Pkaeg++ website is developed with <br> time, dedication, and care by using <a href="https://quarto.org/docs/websites/">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
