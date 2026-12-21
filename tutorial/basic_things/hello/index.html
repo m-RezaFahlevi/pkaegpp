@@ -832,27 +832,26 @@ var &lt;bool&gt; = 1
 <h2 class="anchored" data-anchor-id="print-your-own-types">Print Your Own Types</h2>
 <p>We could use <code>anm::println</code> function to print our own container (<code>struct</code>, <code>class</code>) as long as the print function is defined for such container. Here is the example how to do it.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource cpp number-lines code-with-copy"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1"></a><span class="pp">#include </span><span class="im">&lt;paket/println.hpp&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3"></a><span class="kw">using</span> <span class="kw">namespace</span> anm<span class="op">;</span></span>
-<span id="cb5-4"><a href="#cb5-4"></a></span>
-<span id="cb5-5"><a href="#cb5-5"></a><span class="kw">struct</span> pnt2d <span class="op">{</span></span>
-<span id="cb5-6"><a href="#cb5-6"></a>    <span class="dt">double</span> x<span class="op">;</span></span>
-<span id="cb5-7"><a href="#cb5-7"></a>    <span class="dt">double</span> y<span class="op">;</span></span>
-<span id="cb5-8"><a href="#cb5-8"></a>    pnt2d<span class="op">()</span> <span class="op">:</span> x<span class="op">{</span><span class="dt">double</span><span class="op">()},</span> y<span class="op">{</span><span class="dt">double</span><span class="op">()}</span> <span class="op">{}</span></span>
-<span id="cb5-9"><a href="#cb5-9"></a>    pnt2d<span class="op">(</span><span class="at">const</span> <span class="dt">double</span> x_pnt<span class="op">,</span> <span class="at">const</span> <span class="dt">double</span> y_pnt<span class="op">)</span> <span class="op">:</span> x<span class="op">{</span>x_pnt<span class="op">},</span> y<span class="op">{</span>y_pnt<span class="op">}</span> <span class="op">{}</span></span>
-<span id="cb5-10"><a href="#cb5-10"></a><span class="op">};</span></span>
-<span id="cb5-11"><a href="#cb5-11"></a></span>
-<span id="cb5-12"><a href="#cb5-12"></a><span class="dt">void</span> print<span class="op">(</span><span class="at">const</span> pnt2d the_pnt<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-13"><a href="#cb5-13"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">"("</span> <span class="op">&lt;&lt;</span> the_pnt<span class="op">.</span>x <span class="op">&lt;&lt;</span> <span class="st">", "</span> <span class="op">&lt;&lt;</span> the_pnt<span class="op">.</span>y <span class="op">&lt;&lt;</span> <span class="st">")"</span><span class="op">;</span></span>
-<span id="cb5-14"><a href="#cb5-14"></a><span class="op">}</span></span>
-<span id="cb5-15"><a href="#cb5-15"></a></span>
-<span id="cb5-16"><a href="#cb5-16"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb5-17"><a href="#cb5-17"></a>    <span class="at">const</span> pnt2d st_pnt<span class="op">;</span></span>
-<span id="cb5-18"><a href="#cb5-18"></a>    <span class="at">const</span> pnt2d nd_pnt <span class="op">{</span><span class="fl">3.141</span><span class="op">,</span> <span class="fl">6.129</span><span class="op">};</span></span>
-<span id="cb5-19"><a href="#cb5-19"></a>    println<span class="op">(</span><span class="st">"st_pnt = "</span><span class="op">,</span> st_pnt<span class="op">,</span> <span class="st">" and nd_pnt = "</span><span class="op">,</span> nd_pnt<span class="op">);</span></span>
-<span id="cb5-20"><a href="#cb5-20"></a></span>
-<span id="cb5-21"><a href="#cb5-21"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb5-22"><a href="#cb5-22"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-2"><a href="#cb5-2"></a><span class="kw">using</span> <span class="kw">namespace</span> anm<span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3"></a></span>
+<span id="cb5-4"><a href="#cb5-4"></a><span class="kw">struct</span> pnt2d <span class="op">{</span></span>
+<span id="cb5-5"><a href="#cb5-5"></a>    <span class="dt">double</span> x<span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6"></a>    <span class="dt">double</span> y<span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7"></a>    pnt2d<span class="op">()</span> <span class="op">:</span> x<span class="op">{</span><span class="dt">double</span><span class="op">()},</span> y<span class="op">{</span><span class="dt">double</span><span class="op">()}</span> <span class="op">{}</span></span>
+<span id="cb5-8"><a href="#cb5-8"></a>    pnt2d<span class="op">(</span><span class="at">const</span> <span class="dt">double</span> x_pnt<span class="op">,</span> <span class="at">const</span> <span class="dt">double</span> y_pnt<span class="op">)</span> <span class="op">:</span> x<span class="op">{</span>x_pnt<span class="op">},</span> y<span class="op">{</span>y_pnt<span class="op">}</span> <span class="op">{}</span></span>
+<span id="cb5-9"><a href="#cb5-9"></a><span class="op">};</span></span>
+<span id="cb5-10"><a href="#cb5-10"></a></span>
+<span id="cb5-11"><a href="#cb5-11"></a><span class="dt">void</span> print<span class="op">(</span><span class="at">const</span> pnt2d the_pnt<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-12"><a href="#cb5-12"></a>    print<span class="op">(</span><span class="st">"("</span><span class="op">,</span> the_pnt<span class="op">.</span>x<span class="op">,</span> <span class="st">", "</span><span class="op">,</span> the_pnt<span class="op">.</span>y<span class="op">,</span> <span class="st">")"</span><span class="op">);</span></span>
+<span id="cb5-13"><a href="#cb5-13"></a><span class="op">}</span></span>
+<span id="cb5-14"><a href="#cb5-14"></a></span>
+<span id="cb5-15"><a href="#cb5-15"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb5-16"><a href="#cb5-16"></a>    <span class="at">const</span> pnt2d st_pnt<span class="op">;</span></span>
+<span id="cb5-17"><a href="#cb5-17"></a>    <span class="at">const</span> pnt2d nd_pnt <span class="op">{</span><span class="fl">3.141</span><span class="op">,</span> <span class="fl">6.129</span><span class="op">};</span></span>
+<span id="cb5-18"><a href="#cb5-18"></a>    println<span class="op">(</span><span class="st">"st_pnt = "</span><span class="op">,</span> st_pnt<span class="op">,</span> <span class="st">" and nd_pnt = "</span><span class="op">,</span> nd_pnt<span class="op">);</span></span>
+<span id="cb5-19"><a href="#cb5-19"></a></span>
+<span id="cb5-20"><a href="#cb5-20"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-21"><a href="#cb5-21"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Output</p>
 <pre><code>st_pnt = (0, 0) and nd_pnt = (3.141, 6.129)
 </code></pre>
